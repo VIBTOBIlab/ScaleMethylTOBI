@@ -13,7 +13,8 @@ process CREATE_BISMARK {
     tuple val("${task.process}"), val('python'), eval("python --version | sed 's/Python //'"), emit: versions_python, topic: versions
 
     script:
+    def args = task.ext.args ?: ''
     """
-    write_bismark.py --met_calls met* --all_cells allCells* --sample ${meta.id} --context ${context}
+    write_bismark.py --met_calls met* --all_cells allCells* --sample ${meta.id} --context ${context} ${args}
     """
 }

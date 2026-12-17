@@ -39,7 +39,7 @@ Steps and outputs that run by default can be skipped with `skip_*`; intermediate
 | `skip_cov`           | `false` | Do not write the per-cell methylation in bismark `.cov` format (`chr`, `pos`, `percent_methylated`, `methylated_count`, `unmethylated_count`)       |
 | `skip_allc`          | `false` | Do not write the per-cell methylation in [ALLCools](https://lhqing.github.io/ALLCools/intro.html) format (tabix-indexed)                            |
 | `skip_amethyst`      | `false` | Do not write the per-cell methylation in [Amethyst](https://github.com/lrylaarsdam/amethyst) `.h5` format (Amethyst 1.0.0+)                          |
-| `skip_cell_prefix`   | `false` | Keep the barcodes as cell names in `samples/` (default: `<sample>_<barcode>`, for loading several samples and libraries together in Amethyst) |
+| `skip_cell_prefix`   | `false` | Keep the barcodes as cell names in `samples/` (default: `<sample>_<barcode>`, also for the `.cov` / ALLC file names, for loading several samples and libraries together in Amethyst) |
 | `skip_window_matrix` | `false` | Do not generate the genome-bin methylation matrices                                                                                                 |
 | `save_parquet`       | `true`  | Publish the per-well methylation calls (`methylation_calls/parquet/`)                                                                                       |
 | `save_demux_fastq`   | `false` | Publish the demultiplexed sample fastq files                                                                                                        |

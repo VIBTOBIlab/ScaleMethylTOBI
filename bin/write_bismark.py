@@ -59,13 +59,15 @@ def _query(file_names: list[str], bc: str):
     )
 
 
-def write_bismark(met_calls: list, barcodes: list, context: str):
+def write_bismark(met_calls: list, barcodes: list, context: str, cell_prefix: str = ""):
     """
     Writes Bismark coverage format files, one file per passing cell.
 
     Args:
         met_calls: Parquet file containing methylation calls.
         barcodes: Passing barcodes for this well coordinate.
+        cell_prefix: Prefix of the file names ("<prefix>_<barcode>"), as the cell names of the
+            Amethyst files and allCells.csv, so that cells of all samples have unique names
         context: CG or CH
     """
     outdir = Path.cwd() / context
@@ -77,7 +79,8 @@ def write_bismark(met_calls: list, barcodes: list, context: str):
         errors = []
         query_thread = threading.Thread(target=write_to_pipe, args=(met_calls, bc, errors), daemon=True)
         query_thread.start()
-        with open(outdir / f"{bc}.{context}.cov.gz", "wb") as f:
+        cell = f"{cell_prefix}_{bc}" if cell_prefix else bc
+        with open(outdir / f"{cell}.cov.gz", "wb") as f:
             gzip_process = subprocess.Popen(["bgzip", "-c", "./duckdb.pipe"], stdout=f)
             wait_for_bgzip(gzip_process, errors)
         query_thread.join()
@@ -104,11 +107,13 @@ def main():
         choices=["CG", "CH"],
         help="Context of methylation calls",
     )
+    parser.add_argument("--cell_prefix", default="", help="Prefix of the file names: <prefix>_<barcode>")
     args = parser.parse_args()
     write_bismark(
         met_calls=args.met_calls,
         barcodes=Utils.get_passing_cells(args.all_cells, args.sample),
         context=args.context,
+        cell_prefix=args.cell_prefix,
     )
 
 

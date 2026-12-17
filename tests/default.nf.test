@@ -69,9 +69,24 @@ nextflow_pipeline {
                     Math.abs((f[3] as double) - 100.0 * m / (m + u)) > 0.01
             }
 
+            // The per-cell file names are the cell IDs of allCells.csv (<sample>_<barcode>)
+            def passingIds = { String sample ->
+                def lines = path("$outputDir/samples/${sample}.allCells.csv").readLines()
+                def header = lines[0].split(",").toList()
+                lines.drop(1).collect { it.split(",", -1) }
+                    .findAll { it[header.indexOf("pass")] == "pass" }
+                    .collect { it[header.indexOf("cell_id")] }.toSet()
+            }
+            def namedCells = { String format, String sample, String suffix ->
+                cgFiles(format).findAll { relPath(it).contains("/${format}/${sample}/") }
+                    .collect { it.name - suffix }.toSet()
+            }
+
             assertAll(
                 { assert workflow.success },
                 { assert allcLines && covLines },
+                { assert ["SampleA", "SampleB"].every { s -> passingIds(s) && namedCells("cov", s, ".cov.gz") == passingIds(s) } },
+                { assert ["SampleA", "SampleB"].every { s -> namedCells("allc", s, ".allc.tsv.gz") == passingIds(s) } },
                 { assert allcNotCpG.isEmpty() : "ALLC CG calls not on a CpG (first 5): ${allcNotCpG.take(5)}" },
                 { assert covBad.isEmpty() : "Bismark .cov CG calls not on a CpG or with a wrong percentage (first 5): ${covBad.take(5)}" },
                 // Software versions (pipeline_info/*_software_versions.yml) without the Nextflow version,

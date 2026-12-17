@@ -91,8 +91,10 @@ nextflow_pipeline {
                 { assert !published.any { it.contains("/CH/") || it.contains(".CH.") || it.contains("met_CH") } },
                 { assert !published.any { it.endsWith(".mtx.gz") } },
                 { assert !published.any { it.endsWith(".tss_enrich.csv") } },
-                // Cells keep their barcodes as names
+                // Cells keep their barcodes as names, also in the names of the per-cell files
                 { assert rows.every { !it[0].startsWith("SampleA_") } },
+                { assert published.findAll { it ==~ /samples\/methylation_coverage\/(cov|allc)\/SampleA\/CG\/[^\/]+\.gz/ }
+                    .collect { new File(it).name.tokenize(".")[0] }.toSet() == passing.collect { it[0] }.toSet() },
                 // Without CH calls the CH columns are empty, and the CG columns are filled
                 { assert passing.every { it[header.indexOf("ch_cov")] == "" && it[header.indexOf("mch_pct")] == "" } },
                 { assert passing.every { it[header.indexOf("cg_cov")] != "" && it[header.indexOf("cg_cov")] == it[header.indexOf("cov")] } },

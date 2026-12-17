@@ -15,8 +15,9 @@ process CREATE_ALLC {
     tuple val("${task.process}"), val('tabix'), eval("tabix --version | head -1 | sed 's/tabix (htslib) //'"), emit: versions_tabix, topic: versions
 
     script:
+    def args = task.ext.args ?: ''
     """
-    write_allc.py --met_calls met* --all_cells allCells* --sample ${meta.id} --context ${context}
+    write_allc.py --met_calls met* --all_cells allCells* --sample ${meta.id} --context ${context} ${args}
     for file in {CG,CH}/*.tsv.gz; do
         if [[ -f "\${file}" ]]; then
             tabix -@ ${task.cpus} -b2 -e2 -s1 \${file};
