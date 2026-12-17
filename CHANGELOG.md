@@ -1,4 +1,4 @@
-# Development
+# Version 1.7.0 - 17-12-2026
 
 Results differ from 1.6.1: trimming, the coordinates and columns of the coverage files and a report metric change (details below). Do not combine outputs of this version with those of earlier versions.
 
