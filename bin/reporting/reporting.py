@@ -22,7 +22,7 @@ pd.options.mode.chained_assignment = None
 # Display names of the metrics in <sample>.passingCellSummaryStats.csv, in report order
 CELL_STAT_COL_NAMES = {
     "number_passing_cells": "Number of Passing Cells",
-    "total_reads": "Total Reads in Cells",
+    "total_reads": "Total Reads",
     "total_passing_reads": "Total Passing Reads",
     "median_passing_reads_per_passing_cell": "Median Passing Reads per Cell",
     "total_unique_reads": "Total Unique Reads",
@@ -423,10 +423,10 @@ class PlatePlotBuilder:
         sequence_path = lib_json.parent / barcode_entry["sequences"]
         for i in range(1, WhitelistAndLibJsonHelper.get_number_of_plates(sequence_path) + 1):
             well_plate_total_cells = pd.read_csv(
-                f"{csv_folder}/{sample}.total_passing_cells_tgmt_plate_{str(i)}.csv", index_col=0, header=0
+                f"{csv_folder}/{sample}.total_passing_cells_{sample_barcode}_plate_{str(i)}.csv", index_col=0, header=0
             )
             well_plate_median_unique_reads = pd.read_csv(
-                f"{csv_folder}/{sample}.median_unique_reads_tgmt_plate_{str(i)}.csv", index_col=0, header=0
+                f"{csv_folder}/{sample}.median_unique_reads_{sample_barcode}_plate_{str(i)}.csv", index_col=0, header=0
             )
 
             datapane_list.append(
@@ -569,6 +569,8 @@ class BuildDatapane:
         self.fragment_df = fragment_df
         self.is_library_report = is_library_report
         self.met_df = all_cells[all_cells["pass"] == "pass"].reset_index(drop=True)
+        # False without CH calls (--skip_ch_context): the CH metrics are empty
+        self.has_ch = "mch_pct" in self.met_df.columns and bool(self.met_df["mch_pct"].notna().any())
         self.color_map = DatapaneUtils.define_color_map(all_cells)
 
     def build_umap_plot(self, mtxFile: str, met_passing: pd.DataFrame, writeDir: str, mtxBarcodes: str | None = None) -> dp.Plot:
@@ -682,7 +684,7 @@ class BuildDatapane:
             None,
         )
         # Start plot from 10 -> log(10) = 1
-        fig.update_layout(xaxis_range=[1, np.log10(len(df))])
+        fig.update_layout(xaxis_range=[1, np.log10(self.all_cells["sample"].value_counts().max())])
         fig.write_image(f"{self.out_dir}/png/{self.sample}.kneePlot.png")
         return dp.Plot(fig)
 
@@ -758,7 +760,7 @@ class BuildDatapane:
                         marker_color=trace.marker.color,
                         opacity=0.2,
                         visible="legendonly",
-                        customdata=failing_df["sample"],
+                        customdata=[trace.name] * len(trace.x),
                         hovertemplate="sample=%{customdata}<br>"
                         + "percent=%{x}<br>"
                         + "unique_reads=%{y}<br>"
@@ -1054,7 +1056,7 @@ class BuildDatapane:
         for idx, col_name in enumerate(met_stats["Metric"]):
             if col_name in [
                 "Number of Passing Cells",
-                "Total Reads in Cells",
+                "Total Reads",
                 "Total Reads in Passing Cells",
                 "Median Reads per Cell",
                 "Total Passing Reads",
@@ -1073,6 +1075,8 @@ class BuildDatapane:
                 "Median CH Methylation",
             ]:
                 met_stats.iloc[idx, 1] = f"{met_stats.iloc[idx, 1]:.1%}"
+        # Metrics without a value, e.g. the CH metrics without CH calls (--skip_ch_context)
+        met_stats = met_stats[met_stats["Value"].notna()]
         if "tss_enrich" in self.met_df.columns:
             new_row = pd.DataFrame(
                 {"Metric": ["Median TSS Enrichment"], "Value": [f"{self.met_df['tss_enrich'].median():.2f}"]}
@@ -1091,7 +1095,9 @@ class BuildDatapane:
 
     def build_cell_covered_box(self) -> dp.Plot:
         tmp_df = self.met_df.rename(columns={"cg_cov": "CG", "ch_cov": "CH"})
-        IN = tmp_df[["sample", "CG", "CH"]].melt(id_vars=["sample"], var_name="variable", value_name="value")
+        IN = tmp_df[["sample", "CG", "CH"] if self.has_ch else ["sample", "CG"]].melt(
+            id_vars=["sample"], var_name="variable", value_name="value"
+        )
         fig = px.box(
             IN,
             x="variable",
@@ -1235,9 +1241,10 @@ class BuildDatapane:
                         else pd.NA
                     )
                 ],
-                "Cells with CH Methylation % > 1": [len(self.met_df[self.met_df["mch_pct"] > 1])],
             }
         )
+        if self.has_ch:
+            mito_tss_dist_df["Cells with CH Methylation % > 1"] = [len(self.met_df[self.met_df["mch_pct"] > 1])]
         return DatapaneUtils.createTableIgnoreWarning(
             mito_tss_dist_df.style.pipe(
                 DatapaneUtils.styleTable,

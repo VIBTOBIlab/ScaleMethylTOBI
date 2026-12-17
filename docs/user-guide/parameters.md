@@ -39,11 +39,11 @@ Steps and outputs that run by default can be skipped with `skip_*`; intermediate
 | `skip_cov`           | `false` | Do not write the per-cell methylation in bismark `.cov` format (`chr`, `pos`, `percent_methylated`, `methylated_count`, `unmethylated_count`)       |
 | `skip_allc`          | `false` | Do not write the per-cell methylation in [ALLCools](https://lhqing.github.io/ALLCools/intro.html) format (tabix-indexed)                            |
 | `skip_amethyst`      | `false` | Do not write the per-cell methylation in [Amethyst](https://github.com/lrylaarsdam/amethyst) `.h5` format (Amethyst 1.0.0+)                          |
-| `skip_cell_prefix`   | `false` | Keep the barcodes as cell names in `samples/` (default: `<sample>_<barcode>`, for loading several samples and libraries together in Amethyst) |
+| `skip_cell_prefix`   | `false` | Keep the barcodes as cell names in `samples/` (default: `<sample>_<barcode>`, also for the `.cov` / ALLC file names, for loading several samples and libraries together in Amethyst) |
 | `skip_window_matrix` | `false` | Do not generate the genome-bin methylation matrices                                                                                                 |
 | `save_parquet`       | `true`  | Publish the per-well methylation calls (`methylation_calls/parquet/`)                                                                                       |
 | `save_demux_fastq`   | `false` | Publish the demultiplexed sample fastq files                                                                                                        |
-| `save_trimmed`       | `false` | Publish the trimmed fastq files (`cutadapt/`)                                                                                                     |
+| `save_trimmed`       | `false` | Publish the trimmed fastq files (`trimgalore/`)                                                                                                   |
 | `save_bam`           | `false` | Publish the aligned BAM files                                                                                                                       |
 | `save_dedup_bam`     | `false` | Publish the deduplicated BAM files                                                                                                                  |
 
@@ -86,16 +86,16 @@ To try a different threshold, change the `threshold` column and run the same com
 | `dedup_key`          | `Leftmost`                         | Position used by `sc_dedup` to identify duplicates; see [ScaleBio tools](../reference/scalebio-tools.md#sc_dedup) |
 | `min_mapq`           | `10`                               | Minimum mapping quality kept during deduplication                                                                 |
 | `skip_tss_enrich`    | `false`                            | Do not calculate the TSS enrichment (it needs `tssWin` and `backgroundWin` in `genome.json`)                      |
-| `skip_fastqc`        | `false`                            | Do not run FastQC on the input fastq files                                                                        |
-| `adapters`           | `references/SciMETv2_Adapters.tsv` | Adapter list used by FastQC                                                                                       |
+| `skip_fastqc`        | `false`                            | Do not run FastQC on Read 1 and Read 2 before and after trimming                                                  |
+| `trim_quality`       | `20`                               | Quality cutoff for trimming low-quality bases from the 3' end of both reads (Trim Galore `--quality`); `0` disables it |
 
-Adapter trimming always runs with fixed `cutadapt` settings: the reverse complement of the Tn5 adapter (`CTATCTCTTATA`) is trimmed from the 3' end of Read 1, the TruSeq adapter (`AGATCGGAAGAGC`) from the 3' end of Read 2, plus the last 10 bases of Read 2; reads shorter than 20 bp are dropped. The first 10 bases of Read 1 and the barcode and adapter at the start of Read 2 are removed during demultiplexing, as defined in the library structure.
+Trimming runs with [Trim Galore](https://github.com/FelixKrueger/TrimGalore) on the reads of each sample and Tn5 well (the sequencing runs of a library combined): bases below `trim_quality` are trimmed from the 3' end of both reads, then the reverse complement of the Tn5 adapter (`CTATCTCTTATA`) is trimmed from the 3' end of Read 1 and the TruSeq adapter (`AGATCGGAAGAGC`) from the 3' end of Read 2; read pairs with a read shorter than 20 bp are dropped. Trim Galore also detects and trims poly-G tails (2-colour instruments) and, with its default `--stringency 1`, removes adapter overlaps of a single base. It runs FastQC on Read 1 and Read 2 before and after trimming (not with `skip_fastqc`); the index reads are not checked. The first 10 bases of Read 1 and the barcode and adapter at the start of Read 2 are removed during demultiplexing, as defined in the library structure.
 
 ## MultiQC
 
 | Parameter       | Default | Description                                                                                   |
 | --------------- | ------- | --------------------------------------------------------------------------------------------- |
-| `skip_multiqc`  | `false` | Do not make the MultiQC report (FastQC, cutadapt and samtools flagstat, in `outdir/multiqc/`) |
+| `skip_multiqc`  | `false` | Do not make the MultiQC report (FastQC, Trim Galore and samtools flagstat, in `outdir/multiqc/`) |
 | `multiqc_title` |         | Title of the MultiQC report                                                                   |
 
 ## Compute resources

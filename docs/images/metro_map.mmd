@@ -1,0 +1,110 @@
+%%metro title: VIBTOBIlab/scalemethyltobi
+%%metro style: nfcore
+%%metro legend: bl
+
+%%metro line: coverage | Per-cell coverage (Bismark .cov, ALLC, Amethyst .h5) | #2196F3
+%%metro line: matrix | Genome-bin matrices (CG, CH) | #E53935
+%%metro line: qc | QC reports (sample, library, MultiQC) | #24B064
+
+%%metro files: reads_in | FASTQ | Samplesheet
+%%metro file: genome_in | JSON | Genome
+%%metro file: cov_out | H5 | Coverage\nfiles
+%%metro file: mtx_out | MTX | Matrices
+%%metro file: report_out | HTML | Reports
+
+%%metro marker: cat_fastq | circle, open
+%%metro marker: tss_enrich | circle, open
+%%metro marker_legend: circle, open | Optional step
+
+%%metro grid: preprocessing | 0,0
+%%metro grid: alignment | 1,0
+%%metro grid: cells | 2,0
+%%metro grid: reporting | 3,0
+%%metro grid: outputs | 3,1
+
+
+%%metro process: bc_parser | :BC_PARSER$
+%%metro process: bc_parser | :MERGE_DEMUX$
+%%metro process: cat_fastq | :CAT_FASTQ$
+%%metro process: trimgalore | :TRIMGALORE$
+%%metro process: bwameth_align | :UNTAR_GENOME$
+%%metro process: genome_bins | :CREATE_CHROM_SIZES$
+%%metro process: genome_bins | :CREATE_WINDOWS_BED_(CG|CH)$
+%%metro process: bwameth_align | :BWAMETH_ALIGN$
+%%metro process: sc_dedup | :SC_DEDUP$
+%%metro process: met_extract | :MET_EXTRACT$
+%%metro process: merge_stats | :MERGE_STATS$
+%%metro process: cell_calling | :GENERATE_METRICS$
+%%metro process: tss_enrich | :TSS_ENRICH$
+%%metro process: library_metrics | :COMBINED_GENERATE_METRICS$
+%%metro process: create_mtx | :CREATE_MTX_(CG|CH)$
+%%metro process: create_mtx | :MERGE_MTX_(CG|CH)$
+%%metro process: coverage_files | :CREATE_(ALLC|BISMARK|AMETHYST)$
+%%metro process: coverage_files | :PREFIX_CELL_NAMES$
+%%metro process: sample_report | :GENERATE_SAMPLE_REPORT$
+%%metro process: library_report | :COMBINED_SAMPLE_REPORT$
+%%metro process: multiqc | :MULTIQC$
+
+graph LR
+    subgraph preprocessing [Demultiplexing and trimming]
+        reads_in[ ]
+        bc_parser[bc_parser demultiplexing]
+        cat_fastq[cat fastq]
+        trimgalore[Trim Galore! + FastQC]
+
+        reads_in -->|coverage,matrix,qc| bc_parser
+        bc_parser -->|coverage,matrix,qc| cat_fastq
+        cat_fastq -->|coverage,matrix,qc| trimgalore
+    end
+
+    subgraph alignment [Alignment and methylation calls]
+        genome_in[ ]
+        bwameth_align[bwa-meth align]
+        sc_dedup[sc_dedup per cell]
+        met_extract[Methylation calls CG/CH]
+
+        genome_in -->|coverage,matrix,qc| bwameth_align
+        bwameth_align -->|coverage,matrix,qc| sc_dedup
+        sc_dedup -->|coverage,matrix,qc| met_extract
+    end
+
+    subgraph cells [Cell calling]
+        merge_stats[Merge statistics]
+        cell_calling[Cell calling + metrics]
+
+        merge_stats -->|coverage,matrix,qc| cell_calling
+    end
+
+    subgraph reporting [QC reports]
+        tss_enrich[TSS enrichment]
+        library_metrics[Library metrics]
+        sample_report[Sample reports]
+        library_report[Library reports]
+        multiqc[MultiQC]
+        report_out[ ]
+
+        tss_enrich -->|qc| library_metrics
+        library_metrics -->|qc| sample_report
+        sample_report -->|qc| library_report
+        library_report -->|qc| multiqc
+        multiqc -->|qc| report_out
+    end
+
+    subgraph outputs [Single-cell outputs]
+        genome_bins[Genome bins]
+        create_mtx[CG/CH matrices]
+        coverage_files[.cov, ALLC, Amethyst .h5]
+        mtx_out[ ]
+        cov_out[ ]
+
+        genome_bins -->|matrix| create_mtx
+        create_mtx -->|matrix| mtx_out
+        coverage_files -->|coverage| cov_out
+    end
+
+    %% Inter-section edges
+    trimgalore -->|coverage,matrix,qc| bwameth_align
+    met_extract -->|coverage,matrix,qc| merge_stats
+    cell_calling -->|qc| tss_enrich
+    cell_calling -->|matrix| genome_bins
+    cell_calling -->|coverage| coverage_files

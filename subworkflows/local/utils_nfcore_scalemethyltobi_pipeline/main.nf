@@ -278,7 +278,7 @@ def sampleBarcodeRange(lib_json) {
 // Fastq sets of the samplesheet: one per library and sequencing run (unique combination of
 // libName and fastq files). Relative paths are resolved relative to the samplesheet.
 // Returns [ meta, fastq_1, fastq_2, index_1, index_2 or [] ] with
-// meta = [ id: <libName>.<n>, lib: <libName>, fastq_num: <n>, fastqc_ids: [ unique FastQC name of each file ] ]
+// meta = [ id: <libName>.<n>, lib: <libName>, fastq_num: <n> ]
 //
 def samplesheetFastqSets(rows, samplesheet) {
     def sets = []
@@ -291,13 +291,8 @@ def samplesheetFastqSets(rows, samplesheet) {
             }
         }
     }
-    // FastQC reports are named after the fastq files: make the names unique across fastq sets
-    def names = sets.collectMany { set -> set.files.findAll { f -> f }.collect { f -> f.name } }
-    def duplicated = names.findAll { name -> names.count(name) > 1 }.toSet()
     return sets.withIndex().collect { set, idx ->
-        def id = "${set.lib}.${idx}".toString()
-        def fastqcIds = set.files.collect { f -> f ? (f.name in duplicated ? "${id}_${f.name}".toString() : f.name) : null }
-        def setMeta = [id: id, lib: set.lib, fastq_num: idx, fastqc_ids: fastqcIds]
+        def setMeta = [id: "${set.lib}.${idx}".toString(), lib: set.lib, fastq_num: idx]
         [setMeta, set.files[0], set.files[1], set.files[2], set.files[3] ?: []]
     }
 }

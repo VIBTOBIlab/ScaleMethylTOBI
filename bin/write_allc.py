@@ -12,17 +12,42 @@ from pathlib import Path
 from reporting.reporting import Utils
 
 
-def write_to_pipe(met_calls: list[str], bc: str, context: str):
+def wait_for_bgzip(gzip_process: subprocess.Popen, errors: list):
+    """
+    Wait for bgzip to finish. If the duckdb query fails before opening the named pipe, bgzip would
+    block forever waiting for a writer, so briefly open (and close) the write end to give it EOF.
+    """
+    while True:
+        try:
+            gzip_process.wait(timeout=0.5)
+            return
+        except subprocess.TimeoutExpired:
+            if errors:
+                try:
+                    os.close(os.open("./duckdb.pipe", os.O_WRONLY | os.O_NONBLOCK))
+                except OSError:
+                    pass  # no reader yet; try again
+
+
+def write_to_pipe(met_calls: list[str], bc: str, context: str, errors: list):
     """
     Send duckdb query to named pipe
     """
     file_names = [file.name for file in met_calls]
+    try:
+        _query(file_names, bc, context)
+    except Exception as e:
+        # reported to the main thread, which unblocks bgzip and fails the task
+        errors.append(e)
+
+
+def _query(file_names: list[str], bc: str, context: str):
     duckdb.query(
         f"""
         COPY(
             SELECT
                 chr,
-                pos,
+                pos + 1 AS pos,
                 strand,
                 '{context}' as context,
                 methylated,
@@ -35,13 +60,15 @@ def write_to_pipe(met_calls: list[str], bc: str, context: str):
     )
 
 
-def write_allc(met_calls: list, barcodes: list, context: str):
+def write_allc(met_calls: list, barcodes: list, context: str, cell_prefix: str = ""):
     """
     Writes ALLC format files, one file per passing cell.
 
     Args:
         met_calls: Parquet file containing methylation calls.
         barcodes: Passing barcodes for this well coordinate.
+        cell_prefix: Prefix of the file names ("<prefix>_<barcode>"), as the cell names of the
+            Amethyst files and allCells.csv, so that cells of all samples have unique names
     """
     outdir = Path.cwd() / context
     outdir.mkdir(exist_ok=True)
@@ -49,11 +76,18 @@ def write_allc(met_calls: list, barcodes: list, context: str):
         os.mkfifo("duckdb.pipe")
     for bc in barcodes:
         # send query to thread which will write to named pipe (FIFO) that is input to bgzip
-        query_thread = threading.Thread(target=write_to_pipe, args=(met_calls, bc, context))
+        errors = []
+        query_thread = threading.Thread(target=write_to_pipe, args=(met_calls, bc, context, errors), daemon=True)
         query_thread.start()
-        with open(outdir / f"{bc}.allc.tsv.gz", "wb") as f:
+        cell = f"{cell_prefix}_{bc}" if cell_prefix else bc
+        with open(outdir / f"{cell}.allc.tsv.gz", "wb") as f:
             gzip_process = subprocess.Popen(["bgzip", "-c", "./duckdb.pipe"], stdout=f)
-            gzip_process.communicate()
+            wait_for_bgzip(gzip_process, errors)
+        query_thread.join()
+        if errors:
+            raise errors[0]
+        if gzip_process.returncode != 0:
+            raise RuntimeError(f"bgzip failed for {bc} with exit code {gzip_process.returncode}")
     os.unlink("duckdb.pipe")
 
 
@@ -68,11 +102,13 @@ def main():
         help="File with all cell barcode information",
     )
     parser.add_argument("--context", required=True, help="Context of the methylation calls")
+    parser.add_argument("--cell_prefix", default="", help="Prefix of the file names: <prefix>_<barcode>")
     args = parser.parse_args()
     write_allc(
         met_calls=args.met_calls,
         barcodes=Utils.get_passing_cells(args.all_cells, args.sample),
         context=args.context,
+        cell_prefix=args.cell_prefix,
     )
 
 

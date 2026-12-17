@@ -18,15 +18,14 @@ This repository is based on the ScaleBio Seq Suite: Methylation workflow (v1.3.1
 
 ![VIBTOBIlab/scalemethyltobi metro map](docs/images/metro_map.svg)
 
-1. Read QC ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))
-2. Barcode demultiplexing by sample and Tn5 well with error correction (`bc_parser`), per library and sequencing run
-3. Adapter trimming ([`cutadapt`](https://cutadapt.readthedocs.io)), combining the sequencing runs of each sample
-4. Alignment ([`bwa-meth`](https://github.com/brentp/bwa-meth) with bwa-mem2), with a pre-built genome (`hg38`, `mm39`) or your own
-5. Deduplication per cell barcode (`sc_dedup`)
-6. Methylation extraction: per-cell CG and CH methylation calls
-7. Cell calling, TSS enrichment and HTML QC reports per sample and per library
-8. Per-cell coverage files (Bismark `.cov`, ALLC, Amethyst `.h5`) and genome-bin methylation matrices
-9. Read QC, trimming and alignment summary ([`MultiQC`](https://multiqc.info))
+1. Barcode demultiplexing by sample and Tn5 well with error correction (`bc_parser`), per library and sequencing run
+2. Quality and adapter trimming ([`Trim Galore`](https://github.com/FelixKrueger/TrimGalore)), combining the sequencing runs of each sample, with read QC before and after trimming ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))
+3. Alignment ([`bwa-meth`](https://github.com/brentp/bwa-meth) with bwa-mem2), with a pre-built genome (`hg38`, `mm39`) or your own
+4. Deduplication per cell barcode (`sc_dedup`)
+5. Methylation extraction: per-cell CG and CH methylation calls
+6. Cell calling, TSS enrichment and HTML QC reports per sample and per library
+7. Per-cell coverage files (Bismark `.cov`, ALLC, Amethyst `.h5`) and genome-bin methylation matrices
+8. Read QC, trimming and alignment summary ([`MultiQC`](https://multiqc.info))
 
 ## Supported libraries
 

@@ -1,54 +1,242 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="640" viewBox="0 0 1560 640" font-family="Helvetica, Arial, sans-serif">
-<rect width="1560" height="640" fill="#ffffff"/>
-<text x="40" y="52" font-size="30" font-weight="bold" fill="#1B2631">VIBTOBIlab/scalemethyltobi</text>
-<text x="40" y="82" font-size="17" fill="#566573">Single-cell DNA methylation (ScaleBio kits, sciMETv3)</text>
-<path d="M 110,300 L 180,300 L 230,420 L 640,420" fill="none" stroke="#E67E22" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 450,300 L 450,420" fill="none" stroke="#E67E22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13"/>
-<path d="M 600,300 L 600,420" fill="none" stroke="#E67E22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13"/>
-<path d="M 110,300 L 1110,300" fill="none" stroke="#2E86C1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1110,300 L 1180,190 L 1260,190 L 1430,190" fill="none" stroke="#8E44AD" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1110,300 L 1180,410 L 1260,410 L 1430,410" fill="none" stroke="#27AE60" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="56.75" y="283" width="106.5" height="34" rx="17" fill="#2E86C1"/>
-<text x="110" y="306" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">samplesheet</text>
-<circle cx="300" cy="420" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="300" y="462" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">FastQC</text>
-<text x="300" y="482" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">read QC</text>
-<rect x="633.75" y="403" width="72.5" height="34" rx="17" fill="#E67E22"/>
-<text x="670" y="426" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">MultiQC</text>
-<circle cx="300" cy="300" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="300" y="250" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">Demultiplex</text>
-<text x="300" y="270" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">bc_parser, per run</text>
-<circle cx="450" cy="300" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="450" y="250" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">Trim</text>
-<text x="450" y="270" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">runs combined</text>
-<circle cx="600" cy="300" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="600" y="250" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">Align</text>
-<text x="600" y="270" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">bwa-meth</text>
-<circle cx="750" cy="300" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="750" y="250" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">Deduplicate</text>
-<text x="750" y="270" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">sc_dedup</text>
-<circle cx="900" cy="300" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="900" y="250" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">Methylation calls</text>
-<text x="900" y="270" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">met_extract</text>
-<circle cx="1050" cy="300" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="1050" y="250" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">Cell calling</text>
-<text x="1050" y="270" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">cell metrics</text>
-<circle cx="1260" cy="190" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="1260" y="140" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">TSS enrichment</text>
-<text x="1260" y="160" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">tss_enrich</text>
-<rect x="1382.5" y="173" width="115.0" height="34" rx="17" fill="#8E44AD"/>
-<text x="1440" y="196" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">html reports</text>
-<circle cx="1260" cy="410" r="13" fill="#ffffff" stroke="#1B2631" stroke-width="5"/>
-<text x="1260" y="360" font-size="16" font-weight="bold" fill="#1B2631" text-anchor="middle">Genome-bin matrices</text>
-<text x="1260" y="380" font-size="14" font-weight="normal" fill="#566573" text-anchor="middle">CG / CH .mtx</text>
-<rect x="1374.0" y="393" width="132.0" height="34" rx="17" fill="#27AE60"/>
-<text x="1440" y="416" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">.cov .allc .h5</text>
-<path d="M 40,610 L 86,610" fill="none" stroke="#2E86C1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="98" y="615" font-size="14" fill="#1B2631">Main workflow</text>
-<path d="M 239,610 L 285,610" fill="none" stroke="#E67E22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="297" y="615" font-size="14" fill="#1B2631">QC summary</text>
-<path d="M 414,610 L 460,610" fill="none" stroke="#8E44AD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="472" y="615" font-size="14" fill="#1B2631">Reports</text>
-<path d="M 565,610 L 611,610" fill="none" stroke="#27AE60" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="623" y="615" font-size="14" fill="#1B2631">Matrices and coverage files</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1616" height="498" viewBox="0 0 1616 498" style="color-scheme: light dark">
+<defs>
+</defs>
+<metadata id="diagram-manifest" data-schema-version="1.0"><![CDATA[{"groups":[{"color":"#2196F3","id":"coverage","label":"Per-cell coverage (Bismark .cov, ALLC, Amethyst .h5)"},{"color":"#E53935","id":"matrix","label":"Genome-bin matrices (CG, CH)"},{"color":"#24B064","id":"qc","label":"QC reports (sample, library, MultiQC)"}],"height":498,"match":{"flags":"i","target":"fqProcessName","type":"regex"},"nodes":[{"groups":["coverage","matrix","qc"],"h":18.0,"id":"reads_in","label":"reads_in","patterns":[],"r":5.0,"region":"preprocessing","rx":5.0,"w":10.0,"x":82.0,"y":211.2},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"bc_parser","label":"bc_parser demultiplexing","patterns":[":BC_PARSER$",":MERGE_DEMUX$"],"r":5.0,"region":"preprocessing","rx":5.0,"w":10.0,"x":142.0,"y":211.2},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"cat_fastq","label":"cat fastq","patterns":[":CAT_FASTQ$"],"r":5.0,"region":"preprocessing","rx":5.0,"w":10.0,"x":202.0,"y":211.2},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"trimgalore","label":"Trim Galore! + FastQC","patterns":[":TRIMGALORE$"],"r":5.0,"region":"preprocessing","rx":5.0,"w":10.0,"x":262.0,"y":211.2},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"genome_in","label":"genome_in","patterns":[],"r":5.0,"region":"alignment","rx":5.0,"w":10.0,"x":460.5,"y":144.4},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"bwameth_align","label":"bwa-meth align","patterns":[":UNTAR_GENOME$",":BWAMETH_ALIGN$"],"r":5.0,"region":"alignment","rx":5.0,"w":10.0,"x":564.5,"y":211.2},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"sc_dedup","label":"sc_dedup per cell","patterns":[":SC_DEDUP$"],"r":5.0,"region":"alignment","rx":5.0,"w":10.0,"x":624.5,"y":211.2},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"met_extract","label":"Methylation calls CG/CH","patterns":[":MET_EXTRACT$"],"r":5.0,"region":"alignment","rx":5.0,"w":10.0,"x":684.5,"y":211.2},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"merge_stats","label":"Merge statistics","patterns":[":MERGE_STATS$"],"r":5.0,"region":"cells","rx":5.0,"w":10.0,"x":918.0,"y":211.2},{"groups":["coverage","matrix","qc"],"h":18.0,"id":"cell_calling","label":"Cell calling + metrics","patterns":[":GENERATE_METRICS$"],"r":5.0,"region":"cells","rx":5.0,"w":10.0,"x":978.0,"y":211.2},{"groups":["qc"],"h":10.0,"id":"tss_enrich","label":"TSS enrichment","patterns":[":TSS_ENRICH$"],"r":5.0,"region":"reporting","rx":5.0,"w":10.0,"x":1198.0,"y":215.2},{"groups":["qc"],"h":10.0,"id":"library_metrics","label":"Library metrics","patterns":[":COMBINED_GENERATE_METRICS$"],"r":5.0,"region":"reporting","rx":5.0,"w":10.0,"x":1258.0,"y":215.2},{"groups":["qc"],"h":10.0,"id":"sample_report","label":"Sample reports","patterns":[":GENERATE_SAMPLE_REPORT$"],"r":5.0,"region":"reporting","rx":5.0,"w":10.0,"x":1318.0,"y":215.2},{"groups":["qc"],"h":10.0,"id":"library_report","label":"Library reports","patterns":[":COMBINED_SAMPLE_REPORT$"],"r":5.0,"region":"reporting","rx":5.0,"w":10.0,"x":1378.0,"y":215.2},{"groups":["qc"],"h":10.0,"id":"multiqc","label":"MultiQC","patterns":[":MULTIQC$"],"r":5.0,"region":"reporting","rx":5.0,"w":10.0,"x":1438.0,"y":215.2},{"groups":["qc"],"h":10.0,"id":"report_out","label":"report_out","patterns":[],"r":5.0,"region":"reporting","rx":5.0,"w":10.0,"x":1498.0,"y":215.2},{"groups":["matrix"],"h":10.0,"id":"genome_bins","label":"Genome bins","patterns":[":CREATE_CHROM_SIZES$",":CREATE_WINDOWS_BED_(CG|CH)$"],"r":5.0,"region":"outputs","rx":5.0,"w":10.0,"x":1243.0,"y":428.0},{"groups":["matrix"],"h":10.0,"id":"create_mtx","label":"CG/CH matrices","patterns":[":CREATE_MTX_(CG|CH)$",":MERGE_MTX_(CG|CH)$"],"r":5.0,"region":"outputs","rx":5.0,"w":10.0,"x":1303.0,"y":428.0},{"groups":["coverage"],"h":10.0,"id":"coverage_files","label":".cov, ALLC, Amethyst .h5","patterns":[":CREATE_(ALLC|BISMARK|AMETHYST)$",":PREFIX_CELL_NAMES$"],"r":5.0,"region":"outputs","rx":5.0,"w":10.0,"x":1243.0,"y":357.2},{"groups":["matrix"],"h":10.0,"id":"mtx_out","label":"mtx_out","patterns":[],"r":5.0,"region":"outputs","rx":5.0,"w":10.0,"x":1363.0,"y":428.0},{"groups":["coverage"],"h":10.0,"id":"cov_out","label":"cov_out","patterns":[],"r":5.0,"region":"outputs","rx":5.0,"w":10.0,"x":1303.0,"y":357.2}],"regions":[{"id":"preprocessing","label":"Demultiplexing and trimming"},{"id":"alignment","label":"Alignment and methylation calls"},{"id":"cells","label":"Cell calling"},{"id":"reporting","label":"QC reports"},{"id":"outputs","label":"Single-cell outputs"}],"title":"VIBTOBIlab/scalemethyltobi","version":"1.0","width":1616}]]></metadata>
+<style>.nf-metro-bg { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }
+.nf-metro-title { fill: var(--nfm-map-title-color, light-dark(#111111, #ffffff)); }
+.nf-metro-station-label { fill: var(--nfm-map-label-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-section-box { fill: var(--nfm-map-section-fill, light-dark(#ededed, #373737)); stroke: var(--nfm-map-section-stroke, light-dark(#e6e6e6, #595959)); }
+.nf-metro-section-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-underline { stroke: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-legend-bg { fill: var(--nfm-map-legend-bg, light-dark(rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.3))); }
+.nf-metro-legend-text { fill: var(--nfm-map-legend-text-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-marker-stroke { stroke: var(--nfm-map-marker-stroke, light-dark(#333333, #f0f0f0)); }
+.nf-metro-label-halo { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); stroke: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }</style>
+<rect x="0" y="0" width="1616" height="498" fill="#2b2b2b" class="nf-metro-bg" />
+<text x="60.0" y="30.0" font-size="24.0" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" class="nf-metro-title">VIBTOBIlab/scalemethyltobi</text>
+<rect x="24.0" y="157.22899999999998" width="336.5" height="133.60000000000008" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="preprocessing" data-section-lines="coverage,matrix,qc" />
+<circle cx="35.0" cy="142.22899999999998" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="preprocessing" />
+<text x="35.0" y="142.22899999999998" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="preprocessing">1</text>
+<text x="51.0" y="142.22899999999998" font-size="16.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="preprocessing">Demultiplexing and trimming</text>
+<rect x="402.5" y="90.429" width="389.5" height="170.6" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="alignment" data-section-lines="coverage,matrix,qc" />
+<circle cx="413.5" cy="75.429" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="alignment" />
+<text x="413.5" y="75.429" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="alignment">2</text>
+<text x="429.5" y="75.429" font-size="16.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="alignment">Alignment and methylation calls</text>
+<rect x="842.0" y="157.22899999999998" width="239.0" height="100.00000000000006" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="cells" data-section-lines="coverage,matrix,qc" />
+<circle cx="853.0" cy="142.22899999999998" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="cells" />
+<text x="853.0" y="142.22899999999998" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="cells">3</text>
+<text x="869.0" y="142.22899999999998" font-size="16.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="cells">Cell calling</text>
+<rect x="1131.0" y="157.22899999999998" width="425.0" height="100.00000000000006" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="reporting" data-section-lines="qc" />
+<circle cx="1142.0" cy="142.22899999999998" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="reporting" />
+<text x="1142.0" y="142.22899999999998" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="reporting">4</text>
+<text x="1158.0" y="142.22899999999998" font-size="16.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="reporting">QC reports</text>
+<rect x="1131.0" y="307.22900000000004" width="290.0" height="166.8" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="outputs" data-section-lines="coverage,matrix" />
+<circle cx="1142.0" cy="292.22900000000004" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="outputs" />
+<text x="1142.0" y="292.22900000000004" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="outputs">5</text>
+<text x="1158.0" y="292.22900000000004" font-size="16.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="outputs">Single-cell outputs</text>
+<path d="M82.0,215.22899999999998 L142.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M142.0,215.22899999999998 L202.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M202.0,215.22899999999998 L262.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M460.5,148.429 L460.5,148.429 Q470.5,148.429,474.5968317703312,157.5512787419375 L496.4031682296688,206.1067212580625 Q500.5,215.22899999999998,510.5,215.22899999999998 L564.5,215.22899999999998" stroke="#24B064" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M564.5,215.22899999999998 L624.5,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M624.5,215.22899999999998 L684.5,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M918.0,215.22899999999998 L978.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M1198.0,215.22899999999998 L1258.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M1258.0,215.22899999999998 L1318.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M1318.0,215.22899999999998 L1378.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M1378.0,215.22899999999998 L1438.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M1438.0,215.22899999999998 L1498.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M262.0,215.22899999999998 L360.5,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M402.5,215.22899999999998 L564.5,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M684.5,215.22899999999998 L792.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M842.0,215.22899999999998 L918.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M978.0,215.22899999999998 L1081.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M1131.0,215.22899999999998 L1198.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M360.5,215.22899999999998 L402.5,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M792.0,215.22899999999998 L842.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M1081.0,215.22899999999998 L1091.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M1091.0,215.22899999999998 L1131.0,215.22899999999998" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M82.0,211.22899999999998 L142.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M142.0,211.22899999999998 L202.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M202.0,211.22899999999998 L262.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M460.5,144.429 L463.0884621141998,144.429 Q473.0884621141998,144.429,477.185293884531,153.5512787419375 L498.99163034386856,202.1067212580625 Q503.0884621141998,211.22899999999998,513.0884621141997,211.22899999999998 L564.5,211.22899999999998" stroke="#E53935" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M564.5,211.22899999999998 L624.5,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M624.5,211.22899999999998 L684.5,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M918.0,211.22899999999998 L978.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M1243.0,428.029 L1303.0,428.029" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M1303.0,428.029 L1363.0,428.029" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M262.0,211.22899999999998 L360.5,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M402.5,211.22899999999998 L564.5,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M684.5,211.22899999999998 L792.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M842.0,211.22899999999998 L918.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M978.0,211.22899999999998 L1081.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M1131.0,428.029 L1243.0,428.029" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M360.5,211.22899999999998 L402.5,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M792.0,211.22899999999998 L842.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M1081.0,211.22899999999998 L1091.0,211.22899999999998" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M1091.0,211.22899999999998 L1094.0,211.22899999999998 Q1104.0,211.22899999999998,1104.0,221.22899999999998 L1104.0,414.029 Q1104.0,428.029,1118.0,428.029 L1131.0,428.029" stroke="#E53935" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-matrix" data-line-id="matrix" />
+<path d="M82.0,207.22899999999998 L142.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M142.0,207.22899999999998 L202.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M202.0,207.22899999999998 L262.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M460.5,140.429 L465.67692422839957,140.429 Q475.67692422839957,140.429,479.7737559987308,149.5512787419375 L501.58009245806835,198.1067212580625 Q505.67692422839957,207.22899999999998,515.6769242283996,207.22899999999998 L564.5,207.22899999999998" stroke="#2196F3" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M564.5,207.22899999999998 L624.5,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M624.5,207.22899999999998 L684.5,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M918.0,207.22899999999998 L978.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M1243.0,357.22900000000004 L1303.0,357.22900000000004" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M262.0,207.22899999999998 L360.5,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M402.5,207.22899999999998 L564.5,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M684.5,207.22899999999998 L792.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M842.0,207.22899999999998 L918.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M978.0,207.22899999999998 L1081.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M1131.0,424.029 L1136.0,424.029 Q1146.0,424.029,1150.0968317703312,414.9067212580625 L1171.9031682296688,366.35127874193756 Q1176.0,357.22900000000004,1186.0,357.22900000000004 L1243.0,357.22900000000004" stroke="#2196F3" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M360.5,207.22899999999998 L402.5,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M792.0,207.22899999999998 L842.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M1081.0,207.22899999999998 L1091.0,207.22899999999998" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" class="metro-line-coverage" data-line-id="coverage" />
+<path d="M1091.0,207.22899999999998 L1094.0,207.22899999999998 Q1108.0,207.22899999999998,1108.0,221.22899999999998 L1108.0,414.029 Q1108.0,424.029,1118.0,424.029 L1131.0,424.029" stroke="#2196F3" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-coverage" data-line-id="coverage" />
+<g class="nf-metro-station-group" data-node-id="reads_in" data-node-cx="82.0" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="preprocessing" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="77.0" y="202.22899999999998" width="10.0" height="18.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="reads_in" data-station-lines="coverage,matrix,qc" data-station-label="reads_in" data-section-id="preprocessing" data-section-name="Demultiplexing and trimming" />
+<g data-station-id="reads_in">
+<path d="M40.8,191.029 L58.8,191.029 L66.8,199.029 L66.8,221.029 Q66.8,223.029,64.8,223.029 L40.8,223.029 Q38.8,223.029,38.8,221.029 L38.8,193.029 Q38.8,191.029,40.8,191.029 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M58.8,191.029 L58.8,199.029 L66.8,199.029 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M58.8,191.029 L58.8,199.029 L66.8,199.029" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<path d="M45.0,195.22899999999998 L63.0,195.22899999999998 L71.0,203.22899999999998 L71.0,225.22899999999998 Q71.0,227.22899999999998,69.0,227.22899999999998 L45.0,227.22899999999998 Q43.0,227.22899999999998,43.0,225.22899999999998 L43.0,197.22899999999998 Q43.0,195.22899999999998,45.0,195.22899999999998 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M63.0,195.22899999999998 L63.0,203.22899999999998 L71.0,203.22899999999998 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M63.0,195.22899999999998 L63.0,203.22899999999998 L71.0,203.22899999999998" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<text x="57.0" y="212.42899999999997" font-size="7.5" fill="#000000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">FASTQ</text>
+<text x="57.0" y="231.22899999999998" font-size="7.8" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Samplesheet</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="bc_parser" data-node-cx="142.0" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="preprocessing" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="137.0" y="202.22899999999998" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="bc_parser" data-station-lines="coverage,matrix,qc" data-station-label="bc_parser demultiplexing" data-section-id="preprocessing" data-section-name="Demultiplexing and trimming" />
+</g>
+<g class="nf-metro-station-group" data-node-id="cat_fastq" data-node-cx="202.0" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="preprocessing" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="197.0" y="202.22899999999998" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#2b2b2b" stroke="#f0f0f0" stroke-width="1.5" class="nf-metro-station nf-metro-marker-stroke" data-station-id="cat_fastq" data-station-lines="coverage,matrix,qc" data-station-label="cat fastq" data-section-id="preprocessing" data-section-name="Demultiplexing and trimming" />
+</g>
+<g class="nf-metro-station-group" data-node-id="trimgalore" data-node-cx="262.0" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="preprocessing" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="257.0" y="202.22899999999998" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="trimgalore" data-station-lines="coverage,matrix,qc" data-station-label="Trim Galore! + FastQC" data-section-id="preprocessing" data-section-name="Demultiplexing and trimming" />
+</g>
+<g class="nf-metro-station-group" data-node-id="genome_in" data-node-cx="460.5" data-node-cy="144.4" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="alignment" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="455.5" y="135.429" width="10.0" height="18.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="genome_in" data-station-lines="coverage,matrix,qc" data-station-label="genome_in" data-section-id="alignment" data-section-name="Alignment and methylation calls" />
+<g data-station-id="genome_in">
+<path d="M423.5,128.429 L441.5,128.429 L449.5,136.429 L449.5,158.429 Q449.5,160.429,447.5,160.429 L423.5,160.429 Q421.5,160.429,421.5,158.429 L421.5,130.429 Q421.5,128.429,423.5,128.429 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M441.5,128.429 L441.5,136.429 L449.5,136.429 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M441.5,128.429 L441.5,136.429 L449.5,136.429" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<text x="435.5" y="145.629" font-size="7.5" fill="#000000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">JSON</text>
+<text x="435.5" y="164.429" font-size="7.8" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Genome</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="bwameth_align" data-node-cx="564.5" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="alignment" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="559.5" y="202.22899999999998" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="bwameth_align" data-station-lines="coverage,matrix,qc" data-station-label="bwa-meth align" data-section-id="alignment" data-section-name="Alignment and methylation calls" />
+</g>
+<g class="nf-metro-station-group" data-node-id="sc_dedup" data-node-cx="624.5" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="alignment" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="619.5" y="202.22899999999998" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="sc_dedup" data-station-lines="coverage,matrix,qc" data-station-label="sc_dedup per cell" data-section-id="alignment" data-section-name="Alignment and methylation calls" />
+</g>
+<g class="nf-metro-station-group" data-node-id="met_extract" data-node-cx="684.5" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="alignment" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="679.5" y="202.22899999999998" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="met_extract" data-station-lines="coverage,matrix,qc" data-station-label="Methylation calls CG/CH" data-section-id="alignment" data-section-name="Alignment and methylation calls" />
+</g>
+<g class="nf-metro-station-group" data-node-id="merge_stats" data-node-cx="918.0" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="cells" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="913.0" y="202.22899999999998" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="merge_stats" data-station-lines="coverage,matrix,qc" data-station-label="Merge statistics" data-section-id="cells" data-section-name="Cell calling" />
+</g>
+<g class="nf-metro-station-group" data-node-id="cell_calling" data-node-cx="978.0" data-node-cy="211.2" data-node-r="5.0" data-node-groups="coverage,matrix,qc" data-node-region="cells" data-node-w="10.0" data-node-h="18.0" data-node-rx="5.0">
+<rect x="973.0" y="202.22899999999998" width="10.0" height="18.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="cell_calling" data-station-lines="coverage,matrix,qc" data-station-label="Cell calling + metrics" data-section-id="cells" data-section-name="Cell calling" />
+</g>
+<g class="nf-metro-station-group" data-node-id="tss_enrich" data-node-cx="1198.0" data-node-cy="215.2" data-node-r="5.0" data-node-groups="qc" data-node-region="reporting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1193.0" y="210.22899999999998" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#2b2b2b" stroke="#f0f0f0" stroke-width="1.5" class="nf-metro-station nf-metro-marker-stroke" data-station-id="tss_enrich" data-station-lines="qc" data-station-label="TSS enrichment" data-section-id="reporting" data-section-name="QC reports" />
+</g>
+<g class="nf-metro-station-group" data-node-id="library_metrics" data-node-cx="1258.0" data-node-cy="215.2" data-node-r="5.0" data-node-groups="qc" data-node-region="reporting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1253.0" y="210.22899999999998" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="library_metrics" data-station-lines="qc" data-station-label="Library metrics" data-section-id="reporting" data-section-name="QC reports" />
+</g>
+<g class="nf-metro-station-group" data-node-id="sample_report" data-node-cx="1318.0" data-node-cy="215.2" data-node-r="5.0" data-node-groups="qc" data-node-region="reporting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1313.0" y="210.22899999999998" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="sample_report" data-station-lines="qc" data-station-label="Sample reports" data-section-id="reporting" data-section-name="QC reports" />
+</g>
+<g class="nf-metro-station-group" data-node-id="library_report" data-node-cx="1378.0" data-node-cy="215.2" data-node-r="5.0" data-node-groups="qc" data-node-region="reporting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1373.0" y="210.22899999999998" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="library_report" data-station-lines="qc" data-station-label="Library reports" data-section-id="reporting" data-section-name="QC reports" />
+</g>
+<g class="nf-metro-station-group" data-node-id="multiqc" data-node-cx="1438.0" data-node-cy="215.2" data-node-r="5.0" data-node-groups="qc" data-node-region="reporting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1433.0" y="210.22899999999998" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="multiqc" data-station-lines="qc" data-station-label="MultiQC" data-section-id="reporting" data-section-name="QC reports" />
+</g>
+<g class="nf-metro-station-group" data-node-id="report_out" data-node-cx="1498.0" data-node-cy="215.2" data-node-r="5.0" data-node-groups="qc" data-node-region="reporting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1493.0" y="210.22899999999998" width="10.0" height="10.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="report_out" data-station-lines="qc" data-station-label="report_out" data-section-id="reporting" data-section-name="QC reports" />
+<g data-station-id="report_out">
+<path d="M1511.0,199.22899999999998 L1529.0,199.22899999999998 L1537.0,207.22899999999998 L1537.0,229.22899999999998 Q1537.0,231.22899999999998,1535.0,231.22899999999998 L1511.0,231.22899999999998 Q1509.0,231.22899999999998,1509.0,229.22899999999998 L1509.0,201.22899999999998 Q1509.0,199.22899999999998,1511.0,199.22899999999998 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1529.0,199.22899999999998 L1529.0,207.22899999999998 L1537.0,207.22899999999998 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1529.0,199.22899999999998 L1529.0,207.22899999999998 L1537.0,207.22899999999998" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<text x="1523.0" y="216.42899999999997" font-size="7.5" fill="#000000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">HTML</text>
+<text x="1523.0" y="235.22899999999998" font-size="7.8" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Reports</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="genome_bins" data-node-cx="1243.0" data-node-cy="428.0" data-node-r="5.0" data-node-groups="matrix" data-node-region="outputs" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1238.0" y="423.029" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="genome_bins" data-station-lines="matrix" data-station-label="Genome bins" data-section-id="outputs" data-section-name="Single-cell outputs" />
+</g>
+<g class="nf-metro-station-group" data-node-id="create_mtx" data-node-cx="1303.0" data-node-cy="428.0" data-node-r="5.0" data-node-groups="matrix" data-node-region="outputs" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1298.0" y="423.029" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="create_mtx" data-station-lines="matrix" data-station-label="CG/CH matrices" data-section-id="outputs" data-section-name="Single-cell outputs" />
+</g>
+<g class="nf-metro-station-group" data-node-id="coverage_files" data-node-cx="1243.0" data-node-cy="357.2" data-node-r="5.0" data-node-groups="coverage" data-node-region="outputs" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1238.0" y="352.22900000000004" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="coverage_files" data-station-lines="coverage" data-station-label=".cov, ALLC, Amethyst .h5" data-section-id="outputs" data-section-name="Single-cell outputs" />
+</g>
+<g class="nf-metro-station-group" data-node-id="mtx_out" data-node-cx="1363.0" data-node-cy="428.0" data-node-r="5.0" data-node-groups="matrix" data-node-region="outputs" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1358.0" y="423.029" width="10.0" height="10.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="mtx_out" data-station-lines="matrix" data-station-label="mtx_out" data-section-id="outputs" data-section-name="Single-cell outputs" />
+<g data-station-id="mtx_out">
+<path d="M1376.0,412.029 L1394.0,412.029 L1402.0,420.029 L1402.0,442.029 Q1402.0,444.029,1400.0,444.029 L1376.0,444.029 Q1374.0,444.029,1374.0,442.029 L1374.0,414.029 Q1374.0,412.029,1376.0,412.029 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1394.0,412.029 L1394.0,420.029 L1402.0,420.029 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1394.0,412.029 L1394.0,420.029 L1402.0,420.029" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<text x="1388.0" y="429.229" font-size="7.5" fill="#000000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">MTX</text>
+<text x="1388.0" y="448.029" font-size="7.8" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Matrices</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="cov_out" data-node-cx="1303.0" data-node-cy="357.2" data-node-r="5.0" data-node-groups="coverage" data-node-region="outputs" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="1298.0" y="352.22900000000004" width="10.0" height="10.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="cov_out" data-station-lines="coverage" data-station-label="cov_out" data-section-id="outputs" data-section-name="Single-cell outputs" />
+<g data-station-id="cov_out">
+<path d="M1316.0,341.22900000000004 L1334.0,341.22900000000004 L1342.0,349.22900000000004 L1342.0,371.22900000000004 Q1342.0,373.22900000000004,1340.0,373.22900000000004 L1316.0,373.22900000000004 Q1314.0,373.22900000000004,1314.0,371.22900000000004 L1314.0,343.22900000000004 Q1314.0,341.22900000000004,1316.0,341.22900000000004 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1334.0,341.22900000000004 L1334.0,349.22900000000004 L1342.0,349.22900000000004 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1334.0,341.22900000000004 L1334.0,349.22900000000004 L1342.0,349.22900000000004" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<text x="1328.0" y="358.42900000000003" font-size="7.5" fill="#000000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">H5</text>
+<text x="1328.0" y="377.22900000000004" font-size="7.8" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label"><tspan x="1328.0" dy="0em">Coverage</tspan><tspan x="1328.0" dy="1em">files</tspan></text>
+</g>
+</g>
+<text x="918.0" y="226.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Merge statistics</text>
+<text x="918.0" y="226.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="merge_stats" class="nf-metro-station-label">Merge statistics</text>
+<text x="1243.0" y="343.22900000000004" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">.cov, ALLC, Amethyst .h5</text>
+<text x="1243.0" y="343.22900000000004" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="coverage_files" class="nf-metro-station-label">.cov, ALLC, Amethyst .h5</text>
+<text x="1243.0" y="414.029" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Genome bins</text>
+<text x="1243.0" y="414.029" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="genome_bins" class="nf-metro-station-label">Genome bins</text>
+<text x="1198.0" y="226.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">TSS enrichment</text>
+<text x="1198.0" y="226.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="tss_enrich" class="nf-metro-station-label">TSS enrichment</text>
+<text x="142.0" y="193.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">bc_parser demultiplexing</text>
+<text x="142.0" y="193.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="bc_parser" class="nf-metro-station-label">bc_parser demultiplexing</text>
+<text x="564.5" y="193.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">bwa-meth align</text>
+<text x="564.5" y="193.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="bwameth_align" class="nf-metro-station-label">bwa-meth align</text>
+<text x="978.0" y="193.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Cell calling + metrics</text>
+<text x="978.0" y="193.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="cell_calling" class="nf-metro-station-label">Cell calling + metrics</text>
+<text x="1303.0" y="439.029" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">CG/CH matrices</text>
+<text x="1303.0" y="439.029" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="create_mtx" class="nf-metro-station-label">CG/CH matrices</text>
+<text x="1258.0" y="201.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Library metrics</text>
+<text x="1258.0" y="201.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="library_metrics" class="nf-metro-station-label">Library metrics</text>
+<text x="202.0" y="226.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging"><tspan x="202.0" dy="0em">cat</tspan><tspan x="202.0" dy="1.2em">fastq</tspan></text>
+<text x="202.0" y="226.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="cat_fastq" class="nf-metro-station-label"><tspan x="202.0" dy="0em">cat</tspan><tspan x="202.0" dy="1.2em">fastq</tspan></text>
+<text x="624.5" y="226.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging"><tspan x="624.5" dy="0em">sc_dedup</tspan><tspan x="624.5" dy="1.2em">per cell</tspan></text>
+<text x="624.5" y="226.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="sc_dedup" class="nf-metro-station-label"><tspan x="624.5" dy="0em">sc_dedup</tspan><tspan x="624.5" dy="1.2em">per cell</tspan></text>
+<text x="1326.1" y="226.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Sample reports</text>
+<text x="1326.1" y="226.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="sample_report" class="nf-metro-station-label">Sample reports</text>
+<text x="262.0" y="239.22900000000004" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging"><tspan x="262.0" dy="0em">Trim</tspan><tspan x="262.0" dy="1.2em">Galore!</tspan><tspan x="262.0" dy="1.2em">+ FastQC</tspan></text>
+<text x="262.0" y="239.22900000000004" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="trimgalore" class="nf-metro-station-label"><tspan x="262.0" dy="0em">Trim</tspan><tspan x="262.0" dy="1.2em">Galore!</tspan><tspan x="262.0" dy="1.2em">+ FastQC</tspan></text>
+<text x="684.5" y="177.629" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto"><tspan x="684.5" dy="0em">Methylation</tspan><tspan x="684.5" dy="1.2em">calls CG/CH</tspan></text>
+<text x="684.5" y="177.629" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="met_extract" class="nf-metro-station-label"><tspan x="684.5" dy="0em">Methylation</tspan><tspan x="684.5" dy="1.2em">calls CG/CH</tspan></text>
+<text x="1395.1" y="201.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Library reports</text>
+<text x="1395.1" y="201.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="library_report" class="nf-metro-station-label">Library reports</text>
+<text x="1438.0" y="226.22899999999998" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">MultiQC</text>
+<text x="1438.0" y="226.22899999999998" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="multiqc" class="nf-metro-station-label">MultiQC</text>
+<rect x="24.0" y="344.02900000000005" width="460.40000000000003" height="130.0" rx="6" ry="6" fill="rgba(0, 0, 0, 0.3)" class="nf-metro-legend-bg" />
+<path d="M36.0,368.02900000000005 L60.0,368.02900000000005" stroke="#2196F3" stroke-width="3.0" stroke-linecap="round" />
+<text x="72.0" y="368.02900000000005" font-size="14.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Per-cell coverage (Bismark .cov, ALLC, Amethyst .h5)</text>
+<path d="M36.0,392.02900000000005 L60.0,392.02900000000005" stroke="#E53935" stroke-width="3.0" stroke-linecap="round" />
+<text x="72.0" y="392.02900000000005" font-size="14.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Genome-bin matrices (CG, CH)</text>
+<path d="M36.0,416.02900000000005 L60.0,416.02900000000005" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" />
+<text x="72.0" y="416.02900000000005" font-size="14.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">QC reports (sample, library, MultiQC)</text>
+<circle cx="48.0" cy="450.02900000000005" r="6.0" fill="#2b2b2b" stroke="#f0f0f0" stroke-width="1.5" class="nf-metro-marker-stroke" />
+<text x="72.0" y="450.02900000000005" font-size="14.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Optional step</text>
+<text x="1586.0" y="490.0" font-size="8" fill="rgba(150, 150, 150, 0.6)" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="end">created with nf-metro v2.1.0</text>
 </svg>

@@ -1,3 +1,28 @@
+# Version 1.7.0 - 17-12-2026
+
+Results differ from 1.6.1: trimming, the coordinates and columns of the coverage files and a report metric change (details below). Do not combine outputs of this version with those of earlier versions.
+
+- Coverage files (fixes inherited from the original ScaleBio pipeline, ported from ScaleBio's version 1.4.0):
+  - Bismark `.cov`, ALLC and Amethyst `.h5` files use 1-based positions. The positions were 0-based, one base before the C (or the G of a minus-strand CpG), so every site of the earlier files is one base too low; Bismark `.cov` and ALLC are 1-based formats and Premethyst writes 1-based Amethyst files
+  - Bismark `.cov` files have the columns of the format: `chr`, `start`, `end`, percent methylation (0-100), methylated and unmethylated calls (the `end` column was missing and the methylation was a 0-1 fraction)
+  - Amethyst `.h5` files: `pct` is a percentage (0-100), as in Premethyst-generated files (it was a 0-1 fraction; Amethyst computes methylation from the `c` and `t` counts, so its windows and gene values are unaffected); contig names longer than 10 characters are kept whole (they were cut to 10 characters, so contigs such as `chr1_KI270706v1_random` and `chr1_KI270707v1_random` got the same name)
+- Fixes ported from ScaleBio's version 1.4.0:
+  - `write_allc` / `write_bismark` fail when their query fails (the task hung)
+  - The CG score matrix has no `NaN` for cells whose bins are all at 0% methylation
+  - Reports: the knee plot spans the largest sample of a library report (it used the last sample), the library complexity plot shows the right sample when hovering, and with `--skip_ch_context` the CH plots and metrics are left out (they were empty)
+  - The `Total Reads in Cells` metric is renamed `Total Reads` (in the reports and `combinedPassingCellStats.csv`): it counts all reads of the sample, not only those of cells
+- The per-cell Bismark `.cov` and ALLC files are named `<sample>_<barcode>.cov.gz` and `<sample>_<barcode>.allc.tsv.gz` (they were named `<barcode>.<context>.cov.gz` and `<barcode>.allc.tsv.gz`; the context is in the folder name), as the cells of the Amethyst files and `allCells.csv`, so that files of several samples or libraries can be put together without name clashes. `--skip_cell_prefix` keeps the barcode names
+- A pipeline test checks that the CG calls of the ALLC and Bismark `.cov` files are on CpGs of the test genome (1-based) and that the Bismark percentages match the counts
+- Trimming with [Trim Galore](https://github.com/FelixKrueger/TrimGalore) 2.7.0 (nf-core `trimgalore` module) instead of cutadapt. Results change:
+  - The fixed clip of the last 10 bases of Read 2 (`cutadapt -U -10`, inherited from the original ScaleBio pipeline) is removed; it was applied before adapter trimming, so it removed genomic bases of long inserts and adapter bases of short ones. ScaleBio made the same change in their version 1.4.0
+  - Low-quality 3' ends of both reads are trimmed, with the new parameter `trim_quality` (default 20; 0 disables it)
+  - Same adapters as before (`CTATCTCTTATA` on Read 1, `AGATCGGAAGAGC` on Read 2) and minimum length (20 bp), but with Trim Galore's defaults: adapter overlaps of a single base are trimmed (`--stringency 1`; cutadapt needed 3) and poly-G tails of 2-colour instruments are detected and trimmed
+  - Expect slightly more aligned bases and CG/CH coverage per read pair. Re-run from trimming to get the new values
+- Read QC: Trim Galore runs FastQC on Read 1 and Read 2 of each sample and Tn5 well before and after trimming. The FastQC step on the input fastq files (Read 1, Read 2 and the index reads, per sequencing run) is removed, and with it the `adapters` parameter. `skip_fastqc` turns off both FastQC runs of Trim Galore
+- The sequencing runs of a sample are combined with the nf-core `cat/fastq` module before trimming (only for samples sequenced in more than one run)
+- MultiQC 1.35 (nf-core `multiqc` module); the report has separate FastQC sections before and after trimming and a Trim Galore section
+- Output: `cutadapt/` is replaced by `trimgalore/` (`logs/` with the Trim Galore reports, `fastqc/` with the FastQC reports before (`*_raw_fastqc.html`) and after trimming, and the trimmed fastq files with `save_trimmed`)
+
 # Version 1.6.1 - 19-11-2026
 
 - Fix: the high-CH read filter (`ch_reads_threshold`) is applied to all CH calls of a read. It was checked after every call, so a read was dropped as soon as more than half of its CH calls _so far_ were methylated (for example when its first CH call was methylated). This removed genuine reads with CH methylation and made mCH too low by roughly 1/(CH sites per read) in relative terms (about 10% on 60-bp test reads, less on longer reads). Expect slightly higher mCH, slightly more CH coverage and slightly lower `CH_high`; mCG is unaffected. Re-run from the methylation calls to get the new values. Inherited from the original ScaleBio pipeline

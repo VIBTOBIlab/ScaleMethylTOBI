@@ -39,18 +39,20 @@ def write_amethyst(met_cg: list[Path], met_ch: list[Path], barcodes: list, sampl
                     f"""
                     SELECT
                         chr,
-                        pos,
-                        ROUND(methylated / (methylated + unmethylated), 2) as pct,
+                        pos + 1 AS pos,  -- 1-based, as in Premethyst/Amethyst h5 files
+                        ROUND(100.0 * methylated / (methylated + unmethylated), 2) as pct,
                         unmethylated as t,
                         methylated as c
                     FROM read_parquet({file_names})
                     WHERE barcode = '{bc}';
                 """
                 ).fetchnumpy()
+                # size the chr field to the longest contig name so long names (e.g. chr1_KI270706v1_random) are not truncated
+                chr_width = max([len(c) for c in set(cov["chr"])], default=1)
                 arr = np.zeros(
                     len(cov["chr"]),
                     dtype=[
-                        ("chr", "S10"),
+                        ("chr", f"S{chr_width}"),
                         ("pos", int),
                         ("pct", float),
                         ("t", int),

@@ -11,7 +11,7 @@ The workflow writes an HTML report per sample and per library in `outdir/report/
 | Metric                 | Description                                                           |
 | ---------------------- | --------------------------------------------------------------------- |
 | Total Reads            | Reads with valid barcodes assigned to the sample                      |
-| Reads Passing Trimming | Percentage of total reads that pass adapter trimming                  |
+| Reads Passing Trimming | Percentage of total reads that pass trimming (pairs with a read shorter than 20 bp are removed) |
 | Reads Passing Mapping  | Percentage of total reads that map to the genome                      |
 | Reads Per Passing Cell | Total reads divided by the number of passing cells                    |
 | Saturation             | Sequencing saturation of the sample: 1 - (unique reads / total reads) |

@@ -45,7 +45,7 @@ def accept_args() -> argparse.Namespace:
         "--trimmingStatsPath",
         default=".",
         type=Path,
-        help="Path to directory with log files containing trim_galore output",
+        help="Path to directory with the Trim Galore JSON trimming reports",
     )
     parser.add_argument(
         "--dedupStatsPath",
@@ -187,21 +187,26 @@ def build_mapping_stats_bwa(sampleName: str, outDir: Path, mappingStatsPath: Pat
 
 def build_trimming_stats(sampleName: str, outDir: Path, trimmingStatsPath: Path):
     """
-    Build trimming stats from trimgalore report files
+    Build trimming stats from the Trim Galore JSON reports (Read 1 report of each Tn5 well)
     """
-    suffix = "*.trim_stats.json"
+    suffix = "*_trimming_report.json"
     fullPath = os.path.join(trimmingStatsPath, sampleName + suffix)
     filenamesList = glob.glob(fullPath)
     if filenamesList == []:
-        print("No logs found for cutadapt(trimming)", file=sys.stderr)
+        print("No Trim Galore reports found (trimming)", file=sys.stderr)
         return
     total_reads = []
     passing_reads = []
     for file in filenamesList:
-        trim_stats = json.load(open(file))
+        with open(file) as fh:
+            trim_stats = json.load(fh)
+        # Count each pair once: the Read 1 and Read 2 reports hold the same pair counts
+        if trim_stats.get("read_number", 1) != 1:
+            continue
+        pairs = trim_stats["pair_validation"]
         # Times 2 because counts are for read pairs
-        total_reads.append(trim_stats["read_counts"]["input"] * 2)
-        passing_reads.append(trim_stats["read_counts"]["output"] * 2)
+        total_reads.append(pairs["pairs_analyzed"] * 2)
+        passing_reads.append((pairs["pairs_analyzed"] - pairs["pairs_removed"]) * 2)
     trimming_report = pd.DataFrame.from_dict(
         {
             "Metric": ["total_reads", "passing_reads", "percent_passing"],
