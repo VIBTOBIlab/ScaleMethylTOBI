@@ -488,7 +488,7 @@
             [
                 "Metric,SampleA,SampleB",
                 "Number of Passing Cells,6,0",
-                "Total Reads in Cells,7364,7392",
+                "Total Reads,7364,7392",
                 "Total Passing Reads,7140,7176",
                 "Median Passing Reads per Cell,1166,",
                 "Total Unique Reads,3562,3580",
@@ -505,7 +505,7 @@
             [
                 "Metric,SampleC,SampleD",
                 "Number of Passing Cells,6,6",
-                "Total Reads in Cells,3682,3696",
+                "Total Reads,3682,3696",
                 "Total Passing Reads,3570,3588",
                 "Median Passing Reads per Cell,583,581",
                 "Total Unique Reads,3562,3580",
@@ -520,7 +520,7 @@
                 "Median TSS Enrichment,1.04,0.93"
             ]
         ],
-        "timestamp": "2026-12-17T11:27:47.093128",
+        "timestamp": "2026-12-17T13:40:11.069495",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -646,7 +646,6 @@
                 "reports/libraries/ScaleMethyl/csv/ScaleMethyl.total_passing_cells_i5_i7.csv",
                 "reports/libraries/ScaleMethyl/png/library.ScaleMethyl.cellCoveredBox.png",
                 "reports/libraries/ScaleMethyl/png/library.ScaleMethyl.cellMethylCgPercentBox.png",
-                "reports/libraries/ScaleMethyl/png/library.ScaleMethyl.cellMethylChPercentBox.png",
                 "reports/libraries/ScaleMethyl/png/library.ScaleMethyl.cellSaturationBox.png",
                 "reports/libraries/ScaleMethyl/png/library.ScaleMethyl.cellTotalAndUniqueReadsBox.png",
                 "reports/libraries/ScaleMethyl/png/library.ScaleMethyl.complexityTotal.png",
@@ -664,7 +663,6 @@
                 "reports/samples/SampleA/csv/SampleA.trimming_stats.csv",
                 "reports/samples/SampleA/png/SampleA.cellCoveredBox.png",
                 "reports/samples/SampleA/png/SampleA.cellMethylCgPercentBox.png",
-                "reports/samples/SampleA/png/SampleA.cellMethylChPercentBox.png",
                 "reports/samples/SampleA/png/SampleA.cellTotalAndUniqueReadsBox.png",
                 "reports/samples/SampleA/png/SampleA.complexityTotal.png",
                 "reports/samples/SampleA/png/SampleA.fragLenHist.png",
@@ -683,7 +681,6 @@
                 "reports/samples/SampleB/csv/SampleB.trimming_stats.csv",
                 "reports/samples/SampleB/png/SampleB.cellCoveredBox.png",
                 "reports/samples/SampleB/png/SampleB.cellMethylCgPercentBox.png",
-                "reports/samples/SampleB/png/SampleB.cellMethylChPercentBox.png",
                 "reports/samples/SampleB/png/SampleB.cellTotalAndUniqueReadsBox.png",
                 "reports/samples/SampleB/png/SampleB.complexityTotal.png",
                 "reports/samples/SampleB/png/SampleB.fragLenHist.png",
@@ -813,7 +810,7 @@
             [
                 "Metric,SampleA,SampleB",
                 "Number of Passing Cells,6,6",
-                "Total Reads in Cells,3682,3696",
+                "Total Reads,3682,3696",
                 "Total Passing Reads,3570,3588",
                 "Median Passing Reads per Cell,583,581",
                 "Total Unique Reads,3562,3580",
@@ -827,7 +824,7 @@
                 "Median CH Methylation per Cell,,"
             ]
         ],
-        "timestamp": "2026-12-17T11:29:42.14267",
+        "timestamp": "2026-12-17T13:41:53.709389",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

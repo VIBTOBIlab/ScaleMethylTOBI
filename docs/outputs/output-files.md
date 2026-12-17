@@ -48,9 +48,18 @@ Rows are genome bins (`features.tsv`) and columns are cells (`barcodes.tsv`). Th
 
 The bins are set by `window_tile_size_cg` / `window_tile_size_ch` or by the `genomeTiles` / `genomeTilesCH` BED files in [genome.json](../user-guide/reference-genomes.md#genome-bins-for-the-matrices).
 
+### Coverage files
+
+All per-cell coverage files use 1-based genome positions (the position of the C). In the files of version 1.6.1 and earlier the positions are one base too low (see the [changelog](../changelog.md)): do not combine them with newer files.
+
+| Format         | Columns (tab-separated, no header)                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Bismark `.cov` | `chr`, `start`, `end` (both the position), percent methylation (0-100), methylated calls, unmethylated calls         |
+| ALLC           | `chr`, `pos`, `strand`, context (`CG` or `CH`), methylated calls, covered calls, `1`                                 |
+
 ### Amethyst files
 
-Each `.h5` file holds the passing cells of one sample and Tn5 well, with one group per cell: `/CG/<cell_id>/1` and `/CH/<cell_id>/1` contain the base-level calls (`chr`, `pos`, `pct`, `t`, `c`). Load the whole `samples/` folder in R with Amethyst:
+Each `.h5` file holds the passing cells of one sample and Tn5 well, with one group per cell: `/CG/<cell_id>/1` and `/CH/<cell_id>/1` contain the base-level calls (`chr`, `pos` (1-based), `pct` (percent methylation, 0-100), `t` (unmethylated calls), `c` (methylated calls)), as in the files Premethyst writes for Amethyst. Load the whole `samples/` folder in R with Amethyst:
 
 ```r
 obj <- createScaleObject(directory = "ScaleMethyl.out/samples", genomeMatrices = c("CG.score"))

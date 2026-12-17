@@ -33,8 +33,47 @@ nextflow_pipeline {
             // header line (rows, columns, entries) only
             def mtxFiles = allFiles.findAll { it.name.endsWith(".mtx.gz") }
 
+            // Coordinates of the coverage files: every CG call is the 1-based position of the C of
+            // a CpG (+ strand) or of its G (- strand) in the test genome
+            def genome = [:]
+            def chrom = null
+            new File("${projectDir}/tests/data/genome/genome.fa").eachLine { line ->
+                if (line.startsWith(">")) {
+                    chrom = line.substring(1).trim().split(/\s+/)[0]
+                    genome[chrom] = new StringBuilder()
+                } else {
+                    genome[chrom].append(line.trim().toUpperCase())
+                }
+            }
+            // Whether the 1-based position pos on chr is the C (+ strand) or the G (- strand) of a CpG
+            def isCpG = { String chr, int pos, String strand ->
+                def seq = genome[chr]
+                def i = pos - 1
+                def plus = i >= 0 && i + 1 < seq.length() && seq.substring(i, i + 2) == "CG"
+                def minus = i >= 1 && i < seq.length() && seq.substring(i - 1, i + 1) == "CG"
+                strand == "+" ? plus : (strand == "-" ? minus : plus || minus)
+            }
+            def cgFiles = { String format -> allFiles.findAll { relPath(it) ==~ /samples\/methylation_coverage\/${format}\/.*\/CG\/.*\.gz/ } }
+            // ALLC: chr, pos, strand, context, methylated, covered, 1
+            def allcLines = cgFiles("allc").collectMany { path(it.path).linesGzip }
+            def allcNotCpG = allcLines.findAll { line ->
+                def f = line.split("\t")
+                !isCpG(f[0], f[1] as int, f[2])
+            }
+            // Bismark .cov: chr, start, end, percent methylated (0-100), methylated, unmethylated
+            def covLines = cgFiles("cov").collectMany { path(it.path).linesGzip }
+            def covBad = covLines.findAll { line ->
+                def f = line.split("\t")
+                def (m, u) = [f[4] as int, f[5] as int]
+                f.size() != 6 || f[1] != f[2] || !isCpG(f[0], f[1] as int, null) ||
+                    Math.abs((f[3] as double) - 100.0 * m / (m + u)) > 0.01
+            }
+
             assertAll(
                 { assert workflow.success },
+                { assert allcLines && covLines },
+                { assert allcNotCpG.isEmpty() : "ALLC CG calls not on a CpG (first 5): ${allcNotCpG.take(5)}" },
+                { assert covBad.isEmpty() : "Bismark .cov CG calls not on a CpG or with a wrong percentage (first 5): ${covBad.take(5)}" },
                 // Software versions (pipeline_info/*_software_versions.yml) without the Nextflow version,
                 // as the tests run on multiple Nextflow versions
                 { assert snapshot(

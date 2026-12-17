@@ -1,5 +1,17 @@
 # Development
 
+Results differ from 1.6.1: trimming, the coordinates and columns of the coverage files and a report metric change (details below). Do not combine outputs of this version with those of earlier versions.
+
+- Coverage files (fixes inherited from the original ScaleBio pipeline, ported from ScaleBio's version 1.4.0):
+  - Bismark `.cov`, ALLC and Amethyst `.h5` files use 1-based positions. The positions were 0-based, one base before the C (or the G of a minus-strand CpG), so every site of the earlier files is one base too low; Bismark `.cov` and ALLC are 1-based formats and Premethyst writes 1-based Amethyst files
+  - Bismark `.cov` files have the columns of the format: `chr`, `start`, `end`, percent methylation (0-100), methylated and unmethylated calls (the `end` column was missing and the methylation was a 0-1 fraction)
+  - Amethyst `.h5` files: `pct` is a percentage (0-100), as in Premethyst-generated files (it was a 0-1 fraction; Amethyst computes methylation from the `c` and `t` counts, so its windows and gene values are unaffected); contig names longer than 10 characters are kept whole (they were cut to 10 characters, so contigs such as `chr1_KI270706v1_random` and `chr1_KI270707v1_random` got the same name)
+- Fixes ported from ScaleBio's version 1.4.0:
+  - `write_allc` / `write_bismark` fail when their query fails (the task hung)
+  - The CG score matrix has no `NaN` for cells whose bins are all at 0% methylation
+  - Reports: the knee plot spans the largest sample of a library report (it used the last sample), the library complexity plot shows the right sample when hovering, and with `--skip_ch_context` the CH plots and metrics are left out (they were empty)
+  - The `Total Reads in Cells` metric is renamed `Total Reads` (in the reports and `combinedPassingCellStats.csv`): it counts all reads of the sample, not only those of cells
+- A pipeline test checks that the CG calls of the ALLC and Bismark `.cov` files are on CpGs of the test genome (1-based) and that the Bismark percentages match the counts
 - Trimming with [Trim Galore](https://github.com/FelixKrueger/TrimGalore) 2.7.0 (nf-core `trimgalore` module) instead of cutadapt. Results change:
   - The fixed clip of the last 10 bases of Read 2 (`cutadapt -U -10`, inherited from the original ScaleBio pipeline) is removed; it was applied before adapter trimming, so it removed genomic bases of long inserts and adapter bases of short ones. ScaleBio made the same change in their version 1.4.0
   - Low-quality 3' ends of both reads are trimmed, with the new parameter `trim_quality` (default 20; 0 disables it)
