@@ -10,7 +10,7 @@ All results are written to the folder set by `--outdir` (`ScaleMethyl.out` by de
 ├── cell_metrics/          per-sample metrics behind the reports
 ├── methylation_calls/     per-cell methylation calls per sample and Tn5 well
 ├── bwameth/               alignments and deduplication
-├── cutadapt/              read QC (FastQC) and trimming
+├── trimgalore/            trimming and read QC (FastQC)
 ├── bc_parser/             barcode demultiplexing
 ├── multiqc/               MultiQC report
 ├── pipeline_info/         Nextflow reports, parameters, software versions
@@ -99,14 +99,17 @@ The metrics of each sample, merged over its Tn5 wells; the reports are built fro
 | `deduplicated/logs/<sample>.<well>.dedup_stats.tsv`     | Overall deduplication statistics                                                          |
 | `deduplicated/logs/<sample>.<well>.fragment_hist.tsv`   | Fragment size histogram                                                                   |
 
-## cutadapt/: read QC and trimming
+## trimgalore/: trimming and read QC
 
-| File                                    | Description                                                                                                                                  |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fastqc/*.html`                         | [FastQC](https://github.com/s-andrews/FastQC) report for each input fastq file (prefixed with `<libName>.<n>_` when file names are repeated) |
-| `logs/<sample>.<well>.trim_stats.json`  | Trimming statistics (all sequencing runs of the library combined)                                                                            |
-| `logs/<sample>.<well>.trim_log`         | cutadapt report                                                                                                                              |
-| `<sample>.<well>_R{1,2}.fq.gz`          | Trimmed fastq files, only with `save_trimmed`                                                                                                |
+The reads of all sequencing runs of a library are combined before trimming. Without `split` (see the samplesheet), `<sample>.<well>` is `<sample>`.
+
+| File                                                   | Description                                                                                       |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `logs/<sample>.<well>_{1,2}.fastq.gz_trimming_report.txt`  | [Trim Galore](https://github.com/FelixKrueger/TrimGalore) report of Read 1 and Read 2              |
+| `logs/<sample>.<well>_{1,2}.fastq.gz_trimming_report.json` | The same as JSON (read by MultiQC and the pipeline's trimming statistics)                         |
+| `fastqc/<sample>.<well>_{1,2}_raw_fastqc.html`         | [FastQC](https://github.com/s-andrews/FastQC) report of Read 1 and Read 2 before trimming (not with `skip_fastqc`) |
+| `fastqc/<sample>.<well>_{1_val_1,2_val_2}_fastqc.html` | FastQC report of Read 1 and Read 2 after trimming (not with `skip_fastqc`)                         |
+| `<sample>.<well>_{1_val_1,2_val_2}.fq.gz`              | Trimmed fastq files, only with `save_trimmed`                                                     |
 
 ## bc_parser/: demultiplexing
 
@@ -121,7 +124,7 @@ The metrics of each sample, merged over its Tn5 wells; the reports are built fro
 
 | File                  | Description                                                                                                                        |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `multiqc_report.html` | [MultiQC](https://multiqc.info) report of FastQC (per input fastq file), cutadapt and samtools flagstat (per sample and Tn5 well) |
+| `multiqc_report.html` | [MultiQC](https://multiqc.info) report of FastQC before and after trimming, Trim Galore and samtools flagstat (per sample and Tn5 well) |
 | `multiqc_data/`       | The data of the report as text files                                                                                               |
 
 Not produced with `skip_multiqc`. The per-cell QC is in the sample and library reports (`reports/`).

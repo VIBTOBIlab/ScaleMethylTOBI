@@ -180,14 +180,14 @@ The pipeline follows the nf-core template (`nf-core pipelines create`, see `.nf-
 
 The main workflow runs these local subworkflows:
 
-| Step | Subworkflow              | Content                                                                          |
-| ---- | ------------------------ | -------------------------------------------------------------------------------- |
-| 1    | `PREPARE_GENOME`         | Pre-built genome (download) or `genome.json`; chrom.sizes and genome bins        |
-| 2    | `FASTQ_DEMUX_TRIM_ALIGN` | FastQC, `bc_parser` per fastq set, cutadapt (sequencing runs combined), bwa-meth |
-| 3    | `BAM_DEDUP_EXTRACT`      | `sc_dedup`, methylation calls, per-sample statistics                             |
-| 4    | `CELL_METRICS`           | Cell calling, per-cell metrics, TSS enrichment, library metrics                  |
-| 5    | `MATRIX_GENERATION`      | Genome-bin matrices and per-cell coverage files                                  |
-| 6    | `REPORTING`              | Sample and library html reports (MultiQC runs in the main workflow)              |
+| Step | Subworkflow              | Content                                                                                 |
+| ---- | ------------------------ | --------------------------------------------------------------------------------------- |
+| 1    | `PREPARE_GENOME`         | Pre-built genome (download) or `genome.json`; chrom.sizes and genome bins               |
+| 2    | `FASTQ_DEMUX_TRIM_ALIGN` | `bc_parser` per fastq set, Trim Galore with FastQC (sequencing runs combined), bwa-meth |
+| 3    | `BAM_DEDUP_EXTRACT`      | `sc_dedup`, methylation calls, per-sample statistics                                    |
+| 4    | `CELL_METRICS`           | Cell calling, per-cell metrics, TSS enrichment, library metrics                         |
+| 5    | `MATRIX_GENERATION`      | Genome-bin matrices and per-cell coverage files                                         |
+| 6    | `REPORTING`              | Sample and library html reports (MultiQC runs in the main workflow)                     |
 
 Conventions:
 

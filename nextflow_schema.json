@@ -92,15 +92,15 @@
                 },
                 "skip_fastqc": {
                     "type": "boolean",
-                    "description": "Do not run FastQC on the input fastq files.",
+                    "description": "Do not run FastQC (Trim Galore) on Read 1 and Read 2 before and after trimming.",
                     "fa_icon": "fas fa-fast-forward"
                 },
-                "adapters": {
-                    "type": "string",
-                    "format": "file-path",
-                    "exists": true,
-                    "description": "Adapter list used by FastQC (default: references/SciMETv2_Adapters.tsv of the pipeline).",
-                    "fa_icon": "fas fa-file"
+                "trim_quality": {
+                    "type": "integer",
+                    "default": 20,
+                    "minimum": 0,
+                    "description": "Quality cutoff for trimming low-quality bases from the 3' end of both reads (Trim Galore `--quality`). 0 disables quality trimming.",
+                    "fa_icon": "fas fa-cut"
                 }
             }
         },
@@ -263,7 +263,7 @@
                 },
                 "save_trimmed": {
                     "type": "boolean",
-                    "description": "Publish the adapter-trimmed fastq files.",
+                    "description": "Publish the trimmed fastq files (trimgalore/).",
                     "fa_icon": "fas fa-file"
                 },
                 "save_bam": {

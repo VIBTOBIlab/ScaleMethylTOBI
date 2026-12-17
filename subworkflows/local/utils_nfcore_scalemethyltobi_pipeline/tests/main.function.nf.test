@@ -53,9 +53,8 @@ nextflow_function {
                 { assert function.success },
                 // The sample is listed once, with all Tn5 wells of the library structure
                 { assert result.csv == "sample,libName,barcodes,split\nSampleA,ScaleMethyl,1A01-3H12,true\n" },
-                // Two fastq sets; the repeated file names get a unique FastQC name
-                { assert result.fastq_sets.collect { it[0].id } == ["ScaleMethyl.0", "ScaleMethyl.1"] },
-                { assert result.fastq_sets[1][0].fastqc_ids[0] == "ScaleMethyl.1_ScaleMethyl_S1_L001_R1_001.fastq.gz" }
+                // Two fastq sets
+                { assert result.fastq_sets.collect { it[0].id } == ["ScaleMethyl.0", "ScaleMethyl.1"] }
             )
         }
     }

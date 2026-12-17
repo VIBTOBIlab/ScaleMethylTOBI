@@ -18,7 +18,7 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { MULTIQC                } from '../modules/local/multiqc'
+include { MULTIQC                } from '../modules/nf-core/multiqc'
 include { PREFIX_CELL_NAMES      } from '../modules/local/prefix_cell_names'
 
 include { PREPARE_GENOME         } from '../subworkflows/local/prepare_genome'
@@ -64,8 +64,8 @@ workflow SCALEMETHYLTOBI {
     //
     FASTQ_DEMUX_TRIM_ALIGN(ch_fastq_sets, ch_samples, samples_csv, lib_json, PREPARE_GENOME.out.ref)
     ch_multiqc_files = ch_multiqc_files
-        .mix(FASTQ_DEMUX_TRIM_ALIGN.out.fastqc_zip.map { _meta, zip -> zip })
-        .mix(FASTQ_DEMUX_TRIM_ALIGN.out.trim_log.map { _meta, log -> log })
+        .mix(FASTQ_DEMUX_TRIM_ALIGN.out.fastqc_zip.map { _meta, zips -> zips })
+        .mix(FASTQ_DEMUX_TRIM_ALIGN.out.trim_reports.map { _meta, reports -> reports })
         .mix(FASTQ_DEMUX_TRIM_ALIGN.out.flagstat.map { _meta, flagstat -> flagstat })
 
     //
@@ -137,12 +137,20 @@ workflow SCALEMETHYLTOBI {
     )
 
     def ch_multiqc_report = channel.empty()
+    def ch_multiqc_versions = channel.empty()
     if (!params.skip_multiqc) {
+        // [ meta, files, config, logo, replace_names, sample_names ]
         MULTIQC(
-            ch_multiqc_files.collect(),
-            file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)
+            ch_multiqc_files
+                .flatten()
+                .collect()
+                .map { files ->
+                    [[id: 'multiqc'], files, file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true), [], [], []]
+                }
         )
-        ch_multiqc_report = MULTIQC.out.report
+        ch_multiqc_report = MULTIQC.out.report.map { _meta, report -> report }
+        // MultiQC does not use the versions topic (see the module)
+        ch_multiqc_versions = MULTIQC.out.versions
     }
 
     //
@@ -156,6 +164,7 @@ workflow SCALEMETHYLTOBI {
         }
 
     def topic_versions_string = topic_versions.versions_tuple
+        .mix(ch_multiqc_versions)
         .map { process, tool, version ->
             [ process[process.lastIndexOf(':')+1..-1], "  ${tool}: ${version}" ]
         }

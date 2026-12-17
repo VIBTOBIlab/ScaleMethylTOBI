@@ -9,6 +9,9 @@
                     "bwameth": "0.2.7",
                     "samtools": 1.21
                 },
+                "CAT_FASTQ": {
+                    "cat": 9.5
+                },
                 "COMBINED_GENERATE_METRICS": {
                     "python": "3.10.12"
                 },
@@ -40,12 +43,6 @@
                 "CREATE_WINDOWS_BED_CH": {
                     "python": "3.10.12"
                 },
-                "CUTADAPT": {
-                    "cutadapt": 4.8
-                },
-                "FASTQC": {
-                    "fastqc": "0.12.1"
-                },
                 "GENERATE_METRICS": {
                     "python": "3.10.12"
                 },
@@ -73,6 +70,9 @@
                 "SC_DEDUP": {
                     "samtools": 1.21,
                     "sc_dedup": "0.5.0"
+                },
+                "TRIMGALORE": {
+                    "trimgalore": "2.7.0"
                 },
                 "TSS_ENRICH": {
                     "python": "3.10.12"
@@ -152,30 +152,6 @@
                 "cell_metrics/SampleD.mapping_stats.csv",
                 "cell_metrics/SampleD.trimming_stats.csv",
                 "cell_metrics/SampleD.tss_enrich.csv",
-                "cutadapt/fastqc/LibB.2_ScaleMethyl_S1_L001_I1_001_fastqc.html",
-                "cutadapt/fastqc/LibB.2_ScaleMethyl_S1_L001_I2_001_fastqc.html",
-                "cutadapt/fastqc/LibB.2_ScaleMethyl_S1_L001_R1_001_fastqc.html",
-                "cutadapt/fastqc/LibB.2_ScaleMethyl_S1_L001_R2_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl.0_ScaleMethyl_S1_L001_I1_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl.0_ScaleMethyl_S1_L001_I2_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl.0_ScaleMethyl_S1_L001_R1_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl.0_ScaleMethyl_S1_L001_R2_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl.1_ScaleMethyl_S1_L001_I1_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl.1_ScaleMethyl_S1_L001_I2_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl.1_ScaleMethyl_S1_L001_R1_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl.1_ScaleMethyl_S1_L001_R2_001_fastqc.html",
-                "cutadapt/logs/SampleA.1A01.trim_log",
-                "cutadapt/logs/SampleA.1A01.trim_stats.json",
-                "cutadapt/logs/SampleA.1A02.trim_log",
-                "cutadapt/logs/SampleA.1A02.trim_stats.json",
-                "cutadapt/logs/SampleA.1A03.trim_log",
-                "cutadapt/logs/SampleA.1A03.trim_stats.json",
-                "cutadapt/logs/SampleB.trim_log",
-                "cutadapt/logs/SampleB.trim_stats.json",
-                "cutadapt/logs/SampleC.trim_log",
-                "cutadapt/logs/SampleC.trim_stats.json",
-                "cutadapt/logs/SampleD.trim_log",
-                "cutadapt/logs/SampleD.trim_stats.json",
                 "methylation_calls/SampleA.1A01.cellInfo.txt",
                 "methylation_calls/SampleA.1A02.cellInfo.txt",
                 "methylation_calls/SampleA.1A03.cellInfo.txt",
@@ -430,6 +406,54 @@
                 "samples/methylation_coverage/cov/SampleD/CH/GTCTCCAGAG+TATTACTCAT+CATAGAGT.CH.cov.gz",
                 "samples/methylation_coverage/cov/SampleD/CH/TGATGCATCG+TAACTCAATT+GTGAATAT.CH.cov.gz",
                 "samples/methylation_coverage/cov/SampleD/CH/TTCAATATAA+CTCCAAGGAT+ACAGGCGC.CH.cov.gz",
+                "trimgalore/fastqc/SampleA.1A01_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A01_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A01_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A01_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A02_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A02_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A02_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A02_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A03_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A03_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A03_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A03_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleB_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleB_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleB_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleB_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleC_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleC_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleC_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleC_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleD_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleD_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleD_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleD_2_val_2_fastqc.html",
+                "trimgalore/logs/SampleA.1A01_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A01_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A01_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A01_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A02_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A02_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A02_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A02_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A03_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A03_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A03_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A03_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleB_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleB_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleB_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleB_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleC_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleC_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleC_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleC_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleD_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleD_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleD_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleD_2.fastq.gz_trimming_report.txt",
                 "workflow_info.json"
             ],
             {
@@ -472,9 +496,9 @@
                 "Percent Reads in Passing Cells,97.72%,0.0%",
                 "Overall Saturation,0.516,",
                 "Median Mitochondrial Percentage per Cell,2.67%,",
-                "Median CG's Covered per Cell,2311,",
-                "Median CH's Covered per Cell,7036,",
-                "Median CG Methylation per Cell,79.47%,",
+                "Median CG's Covered per Cell,2494,",
+                "Median CH's Covered per Cell,7576,",
+                "Median CG Methylation per Cell,79.68%,",
                 "Median CH Methylation per Cell,0.0%,",
                 "Median TSS Enrichment,1.04,"
             ],
@@ -489,14 +513,14 @@
                 "Percent Reads in Passing Cells,97.72%,97.4%",
                 "Overall Saturation,0.033,0.031",
                 "Median Mitochondrial Percentage per Cell,2.67%,3.17%",
-                "Median CG's Covered per Cell,2311,2304",
-                "Median CH's Covered per Cell,7036,7013",
-                "Median CG Methylation per Cell,79.47%,79.53%",
+                "Median CG's Covered per Cell,2494,2490",
+                "Median CH's Covered per Cell,7576,7560",
+                "Median CG Methylation per Cell,79.68%,79.6%",
                 "Median CH Methylation per Cell,0.0%,0.0%",
                 "Median TSS Enrichment,1.04,0.93"
             ]
         ],
-        "timestamp": "2026-11-19T15:52:48.451478",
+        "timestamp": "2026-12-17T11:27:47.093128",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -534,12 +558,6 @@
                 "CREATE_WINDOWS_BED_CG": {
                     "python": "3.10.12"
                 },
-                "CUTADAPT": {
-                    "cutadapt": 4.8
-                },
-                "FASTQC": {
-                    "fastqc": "0.12.1"
-                },
                 "GENERATE_METRICS": {
                     "python": "3.10.12"
                 },
@@ -558,6 +576,9 @@
                 "SC_DEDUP": {
                     "samtools": 1.21,
                     "sc_dedup": "0.5.0"
+                },
+                "TRIMGALORE": {
+                    "trimgalore": "2.7.0"
                 },
                 "Workflow": {
                     "VIBTOBIlab/scalemethyltobi": "v1.6.1"
@@ -607,22 +628,6 @@
                 "cell_metrics/SampleB.fragment_hist.csv",
                 "cell_metrics/SampleB.mapping_stats.csv",
                 "cell_metrics/SampleB.trimming_stats.csv",
-                "cutadapt/fastqc/ScaleMethyl_S1_L001_I1_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl_S1_L001_I2_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl_S1_L001_R1_001_fastqc.html",
-                "cutadapt/fastqc/ScaleMethyl_S1_L001_R2_001_fastqc.html",
-                "cutadapt/logs/SampleA.1A01.trim_log",
-                "cutadapt/logs/SampleA.1A01.trim_stats.json",
-                "cutadapt/logs/SampleA.1A02.trim_log",
-                "cutadapt/logs/SampleA.1A02.trim_stats.json",
-                "cutadapt/logs/SampleA.1A03.trim_log",
-                "cutadapt/logs/SampleA.1A03.trim_stats.json",
-                "cutadapt/logs/SampleB.1A07.trim_log",
-                "cutadapt/logs/SampleB.1A07.trim_stats.json",
-                "cutadapt/logs/SampleB.1A08.trim_log",
-                "cutadapt/logs/SampleB.1A08.trim_stats.json",
-                "cutadapt/logs/SampleB.1A09.trim_log",
-                "cutadapt/logs/SampleB.1A09.trim_stats.json",
                 "methylation_calls/SampleA.1A01.cellInfo.txt",
                 "methylation_calls/SampleA.1A02.cellInfo.txt",
                 "methylation_calls/SampleA.1A03.cellInfo.txt",
@@ -730,6 +735,54 @@
                 "samples/methylation_coverage/cov/SampleB/CG/GTCTCCAGAG+TATTACTCAT+CATAGAGT.CG.cov.gz",
                 "samples/methylation_coverage/cov/SampleB/CG/TGATGCATCG+TAACTCAATT+GTGAATAT.CG.cov.gz",
                 "samples/methylation_coverage/cov/SampleB/CG/TTCAATATAA+CTCCAAGGAT+ACAGGCGC.CG.cov.gz",
+                "trimgalore/fastqc/SampleA.1A01_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A01_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A01_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A01_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A02_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A02_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A02_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A02_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A03_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A03_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A03_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleA.1A03_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A07_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A07_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A07_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A07_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A08_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A08_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A08_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A08_2_val_2_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A09_1_raw_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A09_1_val_1_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A09_2_raw_fastqc.html",
+                "trimgalore/fastqc/SampleB.1A09_2_val_2_fastqc.html",
+                "trimgalore/logs/SampleA.1A01_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A01_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A01_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A01_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A02_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A02_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A02_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A02_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A03_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A03_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleA.1A03_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleA.1A03_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleB.1A07_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleB.1A07_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleB.1A07_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleB.1A07_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleB.1A08_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleB.1A08_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleB.1A08_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleB.1A08_2.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleB.1A09_1.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleB.1A09_1.fastq.gz_trimming_report.txt",
+                "trimgalore/logs/SampleB.1A09_2.fastq.gz_trimming_report.json",
+                "trimgalore/logs/SampleB.1A09_2.fastq.gz_trimming_report.txt",
                 "workflow_info.json"
             ],
             [
@@ -751,9 +804,9 @@
                 "percent_reads_in_passing_cells,97.72%",
                 "saturation,0.033",
                 "median_mito_pct,2.67%",
-                "CGcov_median,2311",
+                "CGcov_median,2494",
                 "CHcov_median,",
-                "CG_mC_Pct_median,79.47%",
+                "CG_mC_Pct_median,79.68%",
                 "CH_mC_Pct_median,",
                 "sample_name,SampleA"
             ],
@@ -768,13 +821,13 @@
                 "Percent Reads in Passing Cells,97.72%,97.4%",
                 "Overall Saturation,0.033,0.031",
                 "Median Mitochondrial Percentage per Cell,2.67%,3.17%",
-                "Median CG's Covered per Cell,2311,2304",
+                "Median CG's Covered per Cell,2494,2490",
                 "Median CH's Covered per Cell,,",
-                "Median CG Methylation per Cell,79.47%,79.53%",
+                "Median CG Methylation per Cell,79.68%,79.6%",
                 "Median CH Methylation per Cell,,"
             ]
         ],
-        "timestamp": "2026-11-19T15:54:38.831255",
+        "timestamp": "2026-12-17T11:29:42.14267",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

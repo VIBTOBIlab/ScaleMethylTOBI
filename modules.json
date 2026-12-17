@@ -4,7 +4,23 @@
     "repos": {
         "https://github.com/nf-core/modules.git": {
             "modules": {
-                "nf-core": {}
+                "nf-core": {
+                    "cat/fastq": {
+                        "branch": "master",
+                        "git_sha": "00fdf569ffa4f4157e6a93317032d0acf1cbdd93",
+                        "installed_by": ["modules"]
+                    },
+                    "multiqc": {
+                        "branch": "master",
+                        "git_sha": "772fed86c946e28a6cbf34c5c97967f01250a6d1",
+                        "installed_by": ["modules"]
+                    },
+                    "trimgalore": {
+                        "branch": "master",
+                        "git_sha": "fbd78cb837a4c0aa00fb3b805876d0c8127600d6",
+                        "installed_by": ["modules"]
+                    }
+                }
             },
             "subworkflows": {
                 "nf-core": {

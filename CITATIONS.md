@@ -26,9 +26,9 @@
 
   > Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online].
 
-- [Cutadapt](https://doi.org/10.14806/ej.17.1.200)
+- [Trim Galore](https://github.com/FelixKrueger/TrimGalore)
 
-  > Martin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal. 2011;17(1):10-12. doi: 10.14806/ej.17.1.200.
+  > Krueger F. Trim Galore [Online]. Available online https://github.com/FelixKrueger/TrimGalore.
 
 - [bwa-meth](https://arxiv.org/abs/1401.1129)
 

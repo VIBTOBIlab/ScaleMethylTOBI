@@ -1,16 +1,16 @@
 //
 // From fastq files to alignments per sample and Tn5 well:
-//   1. FastQC of every input fastq file
-//   2. Demultiplexing of each fastq set (library and sequencing run) by sample and Tn5 well,
+//   1. Demultiplexing of each fastq set (library and sequencing run) by sample and Tn5 well,
 //      with barcode error correction (bc_parser); the bc_parser metrics are merged per library
-//   3. Adapter trimming (cutadapt); the sequencing runs of a library are combined here
-//   4. Alignment with bwa-meth
+//   2. The sequencing runs of each sample and Tn5 well are combined (cat), then quality and
+//      adapter trimming with Trim Galore, with FastQC of the reads before and after trimming
+//   3. Alignment with bwa-meth
 //
 
-include { FASTQC        } from '../../../modules/local/fastqc'
 include { BC_PARSER     } from '../../../modules/local/bc_parser'
 include { MERGE_DEMUX   } from '../../../modules/local/merge_demux'
-include { CUTADAPT      } from '../../../modules/local/cutadapt'
+include { CAT_FASTQ     } from '../../../modules/nf-core/cat/fastq'
+include { TRIMGALORE    } from '../../../modules/nf-core/trimgalore'
 include { BWAMETH_ALIGN } from '../../../modules/local/bwameth_align'
 
 workflow FASTQ_DEMUX_TRIM_ALIGN {
@@ -24,24 +24,7 @@ workflow FASTQ_DEMUX_TRIM_ALIGN {
 
     main:
     //
-    // 1. FastQC of every input fastq file
-    //
-    def ch_fastqc_zip = channel.empty()
-    if (!params.skip_fastqc) {
-        def adapters = params.adapters ?: "${projectDir}/references/SciMETv2_Adapters.tsv"
-        // [ [ id: unique report name ], fastq ] in the order fastq_1, fastq_2, index_1, index_2
-        def ch_fastqc_input = ch_fastq_sets.flatMap { meta, fastq_1, fastq_2, index_1, index_2 ->
-            [fastq_1, fastq_2, index_1, index_2]
-                .withIndex()
-                .findAll { fq, _idx -> fq }
-                .collect { fq, idx -> [[id: meta.fastqc_ids[idx]], fq] }
-        }
-        FASTQC(ch_fastqc_input, file(adapters, checkIfExists: true))
-        ch_fastqc_zip = FASTQC.out.zip
-    }
-
-    //
-    // 2. Demultiplex each fastq set by sample (and Tn5 well) with barcode error correction
+    // 1. Demultiplex each fastq set by sample (and Tn5 well) with barcode error correction
     //
     // bc_parser does not use the threshold column: leaving it out means that a new threshold
     // re-runs only cell calling and what follows it with -resume
@@ -91,23 +74,41 @@ workflow FASTQ_DEMUX_TRIM_ALIGN {
     )
 
     //
-    // 3. Trim adapters; the reads of all sequencing runs are combined here
+    // 2. Combine the sequencing runs of each sample (and Tn5 well), then trim with Trim Galore
+    //    (FastQC of R1 and R2 before and after trimming, unless --skip_fastqc)
     //
-    CUTADAPT(ch_read1.join(ch_read2))
+    // [ meta + single_end, [ R1, R2, R1, R2, ... ] ]: the files of each run as consecutive R1/R2 pairs,
+    // as CAT_FASTQ expects; only samples sequenced in more than one run need CAT_FASTQ
+    def ch_reads = ch_read1
+        .join(ch_read2)
+        .map { meta, r1s, r2s -> [meta + [single_end: false], [r1s, r2s].transpose().flatten()] }
+        .branch { _meta, fastqs ->
+            one_run: fastqs.size() == 2
+            more_runs: true
+        }
+    CAT_FASTQ(ch_reads.more_runs)
+    TRIMGALORE(ch_reads.one_run.mix(CAT_FASTQ.out.reads))
+
+    // single_end was only needed by the nf-core modules
+    def ch_trimmed = TRIMGALORE.out.reads.map { meta, reads -> [withoutSingleEnd(meta), reads] }
+    // Trimming statistics: the Read 1 report, which also holds the pair counts
+    def ch_trim_stats = TRIMGALORE.out.json.map { meta, reports ->
+        [withoutSingleEnd(meta), reports.find { f -> f.name.endsWith('_1.fastq.gz_trimming_report.json') }]
+    }
 
     //
-    // 4. Align with bwa-meth
+    // 3. Align with bwa-meth
     //
-    BWAMETH_ALIGN(CUTADAPT.out.fastq, ch_ref)
+    BWAMETH_ALIGN(ch_trimmed, ch_ref)
 
     emit:
     bam           = BWAMETH_ALIGN.out.bam           // channel: [ meta, bam ] per sample and Tn5 well
     align_log     = BWAMETH_ALIGN.out.log           // channel: [ meta, bwa_meth.log ] (samtools flagstat, tsv)
     flagstat      = BWAMETH_ALIGN.out.flagstat      // channel: [ meta, flagstat.txt ] (for MultiQC)
-    trim_stats    = CUTADAPT.out.stats              // channel: [ meta, trim_stats.json ]
-    trim_log      = CUTADAPT.out.log                // channel: [ meta, trim_log ] (for MultiQC)
+    trim_stats    = ch_trim_stats                   // channel: [ meta, R1 trimming_report.json ]
+    trim_reports  = TRIMGALORE.out.json             // channel: [ meta, [ R1, R2 trimming_report.json ] ] (for MultiQC)
     demux_metrics = MERGE_DEMUX.out.barcode_metrics // channel: [ [ id: libName ], metrics.json ]
-    fastqc_zip    = ch_fastqc_zip                   // channel: [ meta, fastqc.zip ] (for MultiQC)
+    fastqc_zip    = TRIMGALORE.out.raw_zip.mix(TRIMGALORE.out.zip) // channel: [ meta, [ fastqc.zip ] ] before and after trimming (for MultiQC)
 }
 
 /*
@@ -130,6 +131,13 @@ def dropCsvColumn(csv, column) {
         fields.removeAt(idx)
         fields.join(',')
     }.join('\n') + '\n'
+}
+
+//
+// Meta map without the single_end key that the nf-core modules need
+//
+def withoutSingleEnd(meta) {
+    return meta.findAll { key, _value -> key != 'single_end' }
 }
 
 //
